@@ -1,0 +1,246 @@
+
+.glow-img {
+    position: absolute;
+    top: 100px;
+    right: 100px;
+    width: 495px;
+    height: 600px;
+    margin-right: 40px;
+    margin-top: 0px;
+    filter: drop-shadow(0 0 25px #721464) drop-shadow(0 0 25px #721464);
+    z-index: 0;
+    /* keep it behind other content */
+}
+
+
+
+
+
+.header-text {
+    margin-top: 5%;
+    font-size: 30px;
+    margin-left: 60px;
+}
+
+.header-text h1 {
+    margin-bottom: 20px;
+    font-size: 60px;
+    opacity: 0;
+    animation: slideTop 1s ease forwards;
+    animation-delay: 1s;
+}
+
+.header-text .h3 {
+    opacity: 0;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: 0.7s;
+}
+
+
+
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons span {
+    display: inline-block;
+    opacity: 0;
+    animation: slideLeft 1s ease forwards;
+    animation-delay: calc(0.2s * var(--i));
+}
+
+.social-icons a {
+    text-decoration: none;
+    font-size: 20px;
+    height: 40px;
+    width: 40px;
+    margin: 30px 15px 30px 0;
+    color: #c827b0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #c827b0;
+    border-radius: 50%;
+    transition: 0.5s ease;
+
+    /* animation: slideLeft 1s ease forwards;
+    animation-delay: calc(0.2s * var(--i)); */
+}
+
+.social-icons a:hover {
+    background-color: #c827b0;
+    color: #000000;
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #c827b0, 0 0 50px #c827b0;
+}
+
+.aboutbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background-color: #000000;
+    text-decoration: none;
+    border: 2px solid #c827b0;
+    height: 45px;
+    width: fit-content;
+    border-radius: 15px;
+    margin-top: 30px;
+    margin-left: 60px;
+    margin-right: 0;
+    padding: 10px;
+
+    transition: .3s ease;
+    white-space: nowrap;
+    /* keep 4 5 6 on the same line */
+
+
+
+
+
+}
+
+#moreAboutMe {
+    display: inline-block;
+    opacity: 0;
+    animation: slideRight 2s ease forwards;
+    animation-delay: 0.7s;
+
+}
+
+.aboutbtn:hover {
+    background-color: #c827b0;
+    box-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
+    transform: translateY(-5px);
+}
+
+
+
+
+
+
+
+
+
+/* ----------------------------Projects----------------------- */
+#projects {
+    padding: 50px 0;
+}
+
+.projects-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: 40px;
+    margin-top: 50px;
+}
+
+.project {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.projects-list div img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.layer {
+    width: 100%;
+    height: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), #721464);
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    overflow: hidden;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    font-size: 15px;
+    transition: height 0.5s;
+}
+
+.layer h2 {
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.layer a {
+    margin-top: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 60px;
+    height: 60px;
+}
+
+.project:hover img {
+    transform: scale(1.1);
+}
+
+.project:hover .layer {
+    height: 100%;
+}
+
+/*---------------------------------------------- skill-------------------------------------- */
+
+/*---------------------------------------------- contact--------------------------------- */
+
+
+/* 
+.contact-left p {
+    margin-top: 30px;
+}
+
+.contact-left p i {
+    color: #af259b;
+    margin-right: 15px;
+    font-size: 25px;
+}
+
+
+
+
+
+.btn.resumebtn {
+    background-color: #721464;
+    margin-left: 60px;
+}
+
+.btn:hover {
+    background-color: #e545cd;
+    box-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
+    transform: translateY(-5px);
+}
+
+
+
+form input,
+form textarea {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background-color: #262626;
+    padding: 15px;
+    margin: 15px 0;
+    color: white;
+    font-size: 18px;
+    border-radius: 6px;
+}
+
+.submitbtn {
+    padding: 14px 60px;
+    font-size: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    background-color: #721464;
+} */
+
+/*---------------------------------- css for small screens------------- */
