@@ -1,0 +1,230 @@
+<?php $pageTitle = "Home";
+$page_css = 'homecss.css';
+include 'header.php'; 
+?>
+
+<div class="space_for_only_intro">
+
+<div class="header-text">
+
+    <h1 class="h3">Hello,I'm </h1>
+    <h1><span>M</span>ahhia <span>K</span>amal <span>M</span>im</h1>
+    <h3 class="h3">I'm a <span id="element"></span></h3>
+
+    <div class="social-icons">
+        <span style="--i:6"><a href="https://www.facebook.com/share/192PJmujub/?mibextid=qi2Omg"><i
+                    class="fa-brands fa-square-facebook"></i></a></span>
+        <span style="--i:7"><a href="https://x.com/KarenoSubete?t=QBDepp5E-uNLbfFpm7lBfQ&s=09"><i
+                    class="fa-brands fa-x-twitter"></i></a></span>
+        <span style="--i:8"><a href="https://www.instagram.com/sheldonjoshua11?igsh=dDh6MmRzd2FuaWs4"><i
+                    class="fa-brands fa-instagram"></i></a></span>
+        <span style="--i:9"><a
+                href="https://www.linkedin.com/in/mahhia-mim-b6a25a23a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
+                    class="fa-brands fa-linkedin-in"></i></i></a></span>
+        <span style="--i:10"><a href="https://github.com/TheWorthless11"><i
+                    class="fa-brands fa-github"></i></a></span>
+        <span style="--i:11"><a href="https://discord.gg/GEaxn9vQ"><i
+                    class="fa-brands fa-discord"></i></a></span>
+
+    </div>
+</div>
+
+<span id="moreAboutMe"><a href="aboutpage.html" class="aboutbtn trans">More About Me</a></span>
+</div>
+
+    <!----------------------------------projects----------------------------------->
+
+    <div class="padding_of_major_div" id="projects">
+        <div class="project_container">
+            <h1 class="sub-title"><span style="font-weight: 00;">M</span>y <span style="font-weight: 100;">P</span>rojects</h1>
+            <div class="projects-list">
+                <!------- 1 ---------->
+                <div class="project">
+                    <img src="sample/binary.jpeg">
+                    <div class="layer">
+                        <i class="fa-solid fa-code" style="color: #e4e2ee;"></i>
+                        <h2>Digital Clock</h2>
+                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
+                            similique. A co</p>
+                        <a class="prolink" href="#">learn more</a>
+                    </div>
+
+
+                </div>
+                <!------- 2 ---------->
+                <div class="project">
+
+                    <img src="sample/binary2.jpeg">
+
+                    <div class="layer">
+                        <i class="fa-solid fa-crop-simple"></i>
+                        <h2>2D Shooting Game</h2>
+                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
+                            similique. A co</p>
+                        <a class="prolink" href="#">learn more</a>
+                    </div>
+
+                </div>
+                <!------- 3 ---------->
+                <div class="project">
+                    <img src="sample/binary3.jpeg">
+                    <div class="layer">
+                        <i class="fa-brands fa-app-store"></i>
+                        <h2>Desktop APP</h2>
+                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
+                            similique. A co</p>
+                        <a class="prolink" href="#">learn more</a>
+                    </div>
+
+                </div>
+                <!------- 4 ---------->
+                <div class="project">
+                    <img src="sample/computer2.jpeg">
+                    <div class="layer">
+                        <h2>Mini Computer</h2>
+                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
+                            similique. A co</p>
+                        <a class="prolink" href="#">learn more</a>
+                    </div>
+
+                </div>
+
+            
+            <!-------------------- 5 -->
+            <div class="project">
+                <img src="sample/computer.jpeg">
+                <div class="layer">
+                    <h2>Mini Computer</h2>
+                    <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
+                        similique. A co</p>
+                    <a class="prolink" href="#">learn more</a>
+                </div>
+
+            </div>
+            <!-- 6 -->
+            <div class="project">
+                <img src="sample/window.jpeg">
+                <div class="layer">
+                    <h2>Mini Computer</h2>
+                    <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
+                        similique. A co</p>
+                    <a class="prolink" href="#">learn more</a>
+                </div>
+            </div>
+            </div>
+            <!-- --------------------- -->
+
+            <a href="project.html" class="btn see-more">See more</a>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!------------------------------------------------ skill---------------------------- -->
+    <div class="padding_of_major_div" id="skill">
+        <div class="container-skill">
+            <h1 class="sub-title" style="margin-bottom: 7vw;"><span>S</span>kills</h1>
+            <h1 class="chakra-petch-light-italic">
+                &lt;Programming&gt;
+            </h1>
+            <ul class="honeycomb">
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/c.svg">
+                    <div class="honeycomb-cell_title">Web Design</div>
+                </li>
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/c++.svg">
+                    <div class="honeycomb-cell_title">Graphic Design</div>
+                </li>
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/java.svg">
+                    <div class="honeycomb-cell_title">Illustration</div>
+                </li>
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/html5.svg">
+                    <div class="honeycomb-cell_title">Motion Graphics </div>
+                </li>
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/css.svg">
+                    <div class="honeycomb-cell_title">3D Animation</div>
+                </li>
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/js.svg">
+                    <div class="honeycomb-cell_title">Cinematic 4D</div>
+                </li>
+                <li class="honeycomb-cell">
+                    <img class="honeycomb-cell_image" src="imageforhoneycomb/python.svg">
+                    <div class="honeycomb-cell_title">Share Design</div>
+                </li>
+                <li class="honeycomb-cell honeycomb_placeholder">
+                </li>
+            </ul>
+
+            <h1 class="chakra-petch-light-italic" style="text-align: right;">
+                &lt;/Programming&gt;
+            </h1>
+        </div>
+
+    </div>
+
+    <!-- -----------------------------------------------------------------------------------------------------------Contact--------------------- -->
+    <div class="padding_of_major_div" id="contact">
+
+        <!---------------------------------------------------------- contact heading -->
+
+        <div class="contact_head_div">
+
+            <div class="contact_head_div_row">
+                <div class="logo-container">
+                    <img id="logomypic" src="sample/logomypic-contact.jpg" />
+                </div>
+                <h1 class="head_of_contact_font contact_heading1"><span>C</span>onnect </h1>
+            </div>
+
+            <h1 class="head_of_contact_font contact_heading2"><span>W</span>ith <span>M</span>e</h1>
+
+        </div>
+
+        <!-- ---------------------------------- -->
+
+        <div class="button-line">
+            <button type="submit" class="submitbtn ">Get In <br>  Touch</button>
+        </div>
+
+        <div class="contact-info">
+            <button class="contact-info-button" style="--clr:#c827b0;"><span><a class="email"
+                        href="mailto:mahhiamim@gmail.com">mahhiamim@gmail.com</a></span></button>
+            <button class="contact-info-button" style="--clr:#c827b0;"><span><a class="whatsapp"
+                        href="#">Whatsapp</a></span></button>
+        </div>
+
+        <!---------------------------------------------------------------- social icons -->
+        <div class="social-container-wrapper last-social-icons">
+
+            <div class="social-icons social-icons-contact">
+                <a href="https://www.facebook.com/share/192PJmujub/?mibextid=qi2Omg"><i
+                        class="fa-brands fa-square-facebook"></i></a>
+                <a href="https://x.com/KarenoSubete?t=QBDepp5E-uNLbfFpm7lBfQ&s=09"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/sheldonjoshua11?igsh=dDh6MmRzd2FuaWs4"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a
+                    href="https://www.linkedin.com/in/mahhia-mim-b6a25a23a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
+                        class="fa-brands fa-linkedin-in"></i></i></a>
+                <a href="https://github.com/TheWorthless11"><i class="fa-brands fa-github"></i></a>
+                <a href="https://discord.gg/GEaxn9vQ"><i class="fa-brands fa-discord"></i></a>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+    <!----------------------------------------------------------------------------------------------------------------------- copyright -->
+
+ <?php include 'footer.php'; ?>

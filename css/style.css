@@ -1,0 +1,92 @@
+body {
+    background: #18122b;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+.admin-form-container {
+    background: #22223b;
+    max-width: 420px;
+    margin: 48px auto 0 auto;
+    padding: 2.5em 2em 2em 2em;
+    border-radius: 14px;
+    box-shadow: 0 4px 32px rgba(200,39,176,0.10);
+}
+.admin-form-container h2 {
+    color: #c827b0;
+    margin-bottom: 1.5em;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.admin-form-container input[type="text"],
+.admin-form-container textarea,
+.admin-form-container input[type="file"] {
+    width: 100%;
+    padding: 0.8em;
+    margin-bottom: 1.2em;
+    border: 1px solid #c827b0;
+    border-radius: 7px;
+    background: #2a2438;
+    color: #fff;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border 0.2s;
+}
+.admin-form-container input[type="text"]:focus,
+.admin-form-container textarea:focus {
+    border: 1.5px solid #721464;
+    outline: none;
+}
+.admin-form-container textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+.admin-form-container button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #c827b0 0%, #721464 100%);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 0.9em 0;
+    font-weight: 700;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(200,39,176,0.12);
+    transition: transform 0.13s cubic-bezier(0.77,0,0.18,1), box-shadow 0.2s;
+}
+.admin-form-container button[type="submit"]:active {
+    transform: scale(0.96);
+    box-shadow: 0 1px 2px rgba(200,39,176,0.18);
+}
+
+/* Hide the default file input */
+.admin-form-container input[type="file"] {
+    display: none;
+}
+
+/* Custom file upload button */
+.custom-file-upload {
+    display: inline-block;
+    width: 100%;
+    padding: 0.9em 0;
+    background: linear-gradient(90deg, #c827b0 0%, #721464 100%);
+    color: #fff;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 1.1em;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 1.2em;
+    box-shadow: 0 2px 8px rgba(200,39,176,0.12);
+    transition: transform 0.13s cubic-bezier(0.77,0,0.18,1), box-shadow 0.2s;
+}
+
+.custom-file-upload:hover {
+    opacity: 0.95;
+}
+
+.custom-file-upload:active {
+    transform: scale(0.96);
+    box-shadow: 0 1px 2px rgba(200,39,176,0.18);
+}

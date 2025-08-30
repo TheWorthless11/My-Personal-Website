@@ -1,0 +1,597 @@
+.container {
+    margin-top: 15vw;
+    margin-bottom: 20vw;
+}
+
+
+.row-contact {
+    display: flex;
+    justify-content: space-between;
+    /* Ensures some space between the two divs */
+    align-items: flex-start;
+    margin-left: 12vw;
+}
+
+/* pppppppppppppp */
+
+.logo-left {
+    position: absolute;
+}
+
+.logo-left-img {
+    display: none;
+}
+
+/* pppppppppppppppp */
+
+.contact-left {
+    flex-basis: 60%;
+    /* Takes 65% of the available width */
+}
+
+.contact-right {
+    flex-basis: 30%;
+
+}
+
+.heading {
+    position: relative;
+    display: block;
+    font-size: 5vw;
+    font-weight: 100;
+    margin-bottom: 5vw;
+}
+
+.contact-left form {
+    width: 100%;
+}
+
+label {
+    font-weight: 50;
+    font-size: 1.7vw;
+}
+
+input[type="text"],
+input[type="email"] {
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: transparent;
+    width: 100%;
+    padding: 1vw 0;
+    font-size: 1.5vw;
+    color: #fff;
+    margin-top: 2vw;
+    margin-bottom: 6vw;
+    margin-left: 2vw;
+}
+
+input:focus {
+    outline: none;
+    border-bottom: 1px solid #721464;
+    /* You can remove this line too if you want no change on focus */
+    box-shadow: none;
+    /* prevent glow or shadow */
+}
+
+.form-group.filled label {
+    color: gray;
+}
+
+li::marker {
+    color: gray;
+    font-size: 1vw;
+}
+
+.form-group {
+    text-indent: 2vw;
+}
+
+::placeholder {
+    font-size: 1.5vw;
+}
+
+.button-line {
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* space between button and line */
+}
+
+#message {
+    width: 100%;
+    background-color: black;
+    color: white;
+    font-size: 1.5vw;
+    border: none;
+    resize: none;
+    margin-top: 2vw;
+    margin-left: 2vw;
+}
+
+#message:focus {
+    border: none;
+    outline: none;
+    /* Removes the blue outline on focus */
+}
+
+.submitbtn {
+    border-radius: 50%;
+    width: 15vw;
+    height: 15vw;
+    padding: 6vw 3vw;
+    font-size: 1.5vw;
+    cursor: pointer;
+    background-color: #721464;
+    position: absolute;
+    right: 3vw;
+    transform: translateY(35%);
+}
+
+.btn:hover {
+    background-color: #e545cd;
+    box-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
+    transform: translateY(-1vw);
+}
+
+
+.button-line .line {
+    flex-grow: 1;
+    height: .5px;
+    margin-top: 200px;
+    margin-bottom: 50px;
+    background-color: #ffffff93;
+    opacity: .5
+}
+
+
+/*pppppppppppppppppppppppp  */
+
+
+.logo-container {
+    display: inline-block;
+    border-radius: 50%;
+    overflow: hidden;
+    width: 8vw;
+    height: 8vw;
+
+}
+
+
+.logo-right {
+    margin-top: 6vw;
+    margin-left: -3vw;
+}
+
+
+#logomypic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.social-ac-container {
+    display: flex;
+    gap: 2vw;
+    margin: 7vw 0;
+
+
+}
+
+.contact-ac-container {
+    display: flex;
+    gap: 2vw;
+    margin: 7vw 0;
+
+}
+
+.social,
+.contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-weight: 100;
+    font-size: 2vw;
+    gap: 1vw;
+}
+
+.contact-info,
+.socials-ac {
+    display: inline-block;
+    vertical-align: top;
+
+
+}
+
+.barlow-condensed-thin {
+    font-size: 1.3vw;
+    /* font-size: 20px; */
+
+}
+
+.socials-ac a {
+    display: inline-block;
+    margin-top: .7vw;
+    margin-bottom: 2vw;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.5vw;
+    margin-left: 1.5vw;
+    position: relative;
+    /* Important for underline */
+
+
+}
+
+.contact-info p {
+    margin-top: 1.5vw;
+    margin-bottom: 2vw;
+    display: inline-block;
+
+}
+
+.contact-info p i {
+    margin-left: 1.5vw;
+    color: #c827b0;
+    font-size: 2vw;
+}
+
+.contact-info p a {
+    margin-left: 1vw;
+    text-decoration: none;
+    font-size: 1.5vw;
+    color: white;
+    position: relative;
+}
+
+
+.socials-ac a::before,
+.contact-info p a::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    /* Adjust based on font size */
+    width: 0;
+    height: 3px;
+    /* Thickness of the underline */
+    background-color: #c827b0;
+    /* Color of the underline */
+    transition: 0.5s ease;
+}
+
+.socials-ac a:hover::before,
+.contact-info p a:hover::before {
+    width: 100%;
+    /* Full width underline on hover */
+    left: 0;
+}
+
+.socials-ac a:hover {
+
+    transform: translateY(-5px);
+    text-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
+}
+
+
+.contact-info p a:hover {
+    display: inline-block;
+    /* Allows the transform effect */
+    transform: translateY(-5px);
+    text-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
+    transition: transform 0.2s ease, text-shadow 0.2s ease;
+}
+
+
+@media (max-width:1245px) {
+
+    .contact-left {
+        flex-basis: 55%;
+        /* Takes 65% of the available width */
+    }
+
+    .contact-right {
+        flex-basis: 35%;
+
+    }
+
+    .heading {
+        font-size: 60px;
+        margin-bottom: 60px;
+    }
+
+    label {
+        font-size: 21.165px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+        box-sizing: border-box;
+        padding: 8px 0;
+        font-size: 18.675px;
+        margin-top: 25px;
+        margin-bottom: 60px;
+        margin-left: 25px;
+    }
+
+    li::marker {
+        font-size: 12px;
+    }
+
+    .form-group {
+        text-indent: 25px;
+    }
+
+    ::placeholder {
+        font-size: 19px;
+    }
+
+    #message {
+        font-size: 19px;
+        margin-top: 25px;
+        margin-left: 25px;
+    }
+
+    .submitbtn {
+        border-radius: 50%;
+        width: 186.75px;
+        height: 186.75px;
+        padding: 74.7px 37.35px;
+        font-size: 19px;
+        cursor: pointer;
+        background-color: #721464;
+        position: absolute;
+        right: 37.35px;
+        transform: translateY(35%);
+        transform: translateY(-10px);
+    }
+
+    .btn:hover {
+        background-color: #e545cd;
+        box-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
+        transform: translateY(-5px);
+    }
+
+    .button-line .line {
+
+        margin-top: 10px;
+    }
+
+    .logo-container {
+
+        width: 99.6px;
+        height: 99.6px;
+
+    }
+
+    .logo-right {
+        margin-top: 70px;
+        margin-left: -50px;
+    }
+
+    .social-ac-container,
+    .contact-ac-container {
+
+        gap: 25px;
+        margin: 87.15px 0;
+
+
+    }
+
+    .social,
+    .contact {
+        font-size: 25px;
+        gap: 12.45px;
+    }
+
+    .barlow-condensed-thin {
+        font-size: 16px;
+
+    }
+
+    .socials-ac a {
+        margin-top: 8.715px;
+        margin-bottom: 25px;
+        font-size: 18.675px;
+        margin-left: 18.675px;
+    }
+
+    .contact-info p {
+        margin-top: 18.675px;
+        margin-bottom: 25px;
+
+    }
+
+    .contact-info p i {
+        margin-left: 18.675px;
+        font-size: 25px;
+    }
+
+    .contact-info p a {
+        margin-left: 12.45px;
+        font-size: 18.675px;
+    }
+
+
+
+
+
+}
+
+
+@media (max-width:950px) {
+
+    .contact-left {
+        flex-basis: 50%;
+        /* Takes 65% of the available width */
+    }
+
+    .contact-right {
+        flex-basis: 40%;
+
+    }
+
+    .heading {
+        font-size: 50px;
+        margin-bottom: 60px;
+    }
+}
+
+@media (max-width: 830px) {
+
+    .container {
+        margin-top: 150px;
+        margin-bottom: 50px;
+    }
+
+    .contact-left {
+        flex-basis: 90%;
+        width: 90%;
+    }
+
+    .contact-right {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+
+    .row-contact {
+        flex-direction: column;
+    }
+
+    .smallScreen-contacts-in-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        gap: 20vw;
+        margin-top: 100px;
+    }
+
+    .logo-left {
+        position: static;
+        /* back to normal flow, no overlap */
+        width: 80px;
+        /* smaller logo on small screens */
+        height: 80px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+
+    }
+
+    .logo-left-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .letsbuild {
+        position: relative;
+        top: -20px;
+    }
+
+    .letsbuild {
+        line-height: 2;
+    }
+
+    .logo-right {
+        display: none;
+    }
+
+    .socials-ac a {
+        margin-left: 1px;
+    }
+
+    .contact-info p i {
+        margin-left: 1px;
+    }
+
+}
+
+@media (max-width: 660px) {
+    .heading {
+
+        font-size: 40px;
+    }
+
+}
+
+@media (max-width: 620px) {
+
+    .smallScreen-contacts-in-row {
+
+        gap: 15vw;
+
+    }
+}
+
+@media (max-width: 545px) {
+    .logo-header-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    .logo-left {
+        margin-left: 16vw;
+    }
+
+
+
+    .logo-container {
+
+        width: 250px;
+        height: 250px;
+
+    }
+
+
+
+    .letsbuild {
+        margin-top: 50px;
+    }
+
+
+    .smallScreen-contacts-in-row {
+
+        gap: 10vw;
+
+    }
+
+}
+
+@media (max-width: 500px) {
+    .social-ac-container {
+        display: none;
+    }
+
+    .contact-ac-container {
+        margin-left: -30vw
+    }
+}
+
+@media (max-width: 450px) {
+    .logo-left {
+        margin-left: 9vw;
+    }
+
+}
+
+@media (max-width: 400px) {
+    .contact-ac-container {
+        margin-left: -20vw
+    }
+}
+
+@media (max-width: 360px) {
+    .logo-left {
+        margin-left: 0vw;
+    }
+
+    .contact-ac-container {
+        margin-left: 0vw
+    }
+}

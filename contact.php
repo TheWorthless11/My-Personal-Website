@@ -1,0 +1,127 @@
+<?php $pageTitle = "ContactMe"; // Optional: sets the <title> in header.php
+$page_css = 'contactcss.css';
+include 'header.php'; 
+?>
+
+
+            <!-- new div start-->
+            <div class="row-contact">
+                <div class="contact-left">
+
+
+                    <h1 class="heading">
+                        <div class="logo-header-wrapper">
+                            <div class="logo-container logo-left">
+                                <img class="logo-left-img" id="logomypic" src="sample/logomypic-contact.jpg" />
+                            </div>
+                            <span class="letsbuild">
+                                <span class="color-purple">L</span>et's <span class="color-purple">B</span>uild
+                                <span class="color-purple">S</span>omething
+                            </span>
+                        </div>
+                        <span class="color-purple">G</span>reat <span class="color-purple">T</span>ogether
+                    </h1>
+
+
+                    <form action="database.php" method="post">
+                        <ul>
+                            <li class="form-group">
+                                <label for="name">What's your name?</label><br />
+                                <input type="text" id="name" name="name" placeholder="Your name" />
+                            </li>
+
+                            <li class="form-group">
+                                <label for="email">What's your E-mail?</label><br />
+                                <input type="email" id="email" name="email" placeholder="example@gmail.com" />
+                            </li>
+
+                            <li class="form-group">
+                                <label for="service">What services are you looking for?</label><br />
+                                <input type="text" id="service" name="service"
+                                    placeholder="e.g. Web Design, App Design etc" />
+                            </li>
+
+                            <li class="form-group">
+                                <label for="message">Your message</label><br />
+                                <textarea id="message" name="message" placeholder="Write your message"
+                                    rows="7"></textarea>
+                            </li>
+                        </ul>
+                    </form>
+
+                    <div class="button-line">
+                        <div class="line"></div>
+                        <button type="submit" class="btn submitbtn">Send it</button>
+                    </div>
+                </div>
+
+                <!-- ppppppppppppp -->
+
+                <div class="contact-right">
+                    <div class="logo-container logo-right">
+                        <img id="logomypic" src="sample/logomypic-contact.jpg" />
+                    </div>
+
+                    <div class="smallScreen-contacts-in-row">
+
+
+
+                        <div class="social-ac-container">
+                            <div class="social">
+                                <p class="barlow-condensed-thin">S</p>
+                                <p class="barlow-condensed-thin">O</p>
+                                <p class="barlow-condensed-thin">C</p>
+                                <p class="barlow-condensed-thin">I</p>
+                                <p class="barlow-condensed-thin">A</p>
+                                <p class="barlow-condensed-thin">L</p>
+                                <p class="barlow-condensed-thin">S</p>
+                            </div>
+
+                            <div class="socials-ac">
+                                <a href="https://www.facebook.com/share/192PJmujub/?mibextid=qi2Omg">Facebook</a> <br>
+                                <a href="https://x.com/KarenoSubete?t=QBDepp5E-uNLbfFpm7lBfQ&s=09">Twitter</a> <br>
+
+                                <a
+                                    href="https://www.linkedin.com/in/mahhia-mim-b6a25a23a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">Linkedin</a>
+                                <br>
+                                <a href="https://github.com/TheWorthless11">Github</a>
+
+                            </div>
+                        </div>
+
+                        <div class="contact-ac-container">
+                            <div class="contact">
+                                <p class="barlow-condensed-thin">C</p>
+                                <p class="barlow-condensed-thin">O</p>
+                                <p class="barlow-condensed-thin">N</p>
+                                <p class="barlow-condensed-thin">T</p>
+                                <p class="barlow-condensed-thin">A</p>
+                                <p class="barlow-condensed-thin">C</p>
+                                <p class="barlow-condensed-thin">T</p>
+                                <!-- <p class="barlow-condensed-thin">S</p> -->
+                            </div>
+
+                            <div class="contact-info">
+                                <p>
+                                    <i class="fa-solid fa-envelope"></i><a class="email"
+                                        href="mailto:mahhiamim@gmail.com">mahhiamim@gmail.com</a>
+                                </p> <br>
+                                <p>
+                                    <i class="fa-brands fa-whatsapp"></i><a class="whatsapp" href="#">Whatsapp</a>
+                                </p> <br>
+                                <p>
+                                    <i class="fa-brands fa-telegram"></i><a href="#">Telegram</a>
+                                </p>
+
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- new div end-->
+
+
+
+            <?php include 'footer.php'; ?>
