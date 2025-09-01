@@ -10,21 +10,25 @@ include 'header.php';
 
 
         <div class="about-col-1">
-        <img id="about-profile" src="sample/logomypic.jpg">
+        <img id="about-profile" src="sample/aboutphoto.jpg">
         </div>
 
 
         <div class="about-col-2">
-        <h1 class="sub-title"><span>A</span>bout <span>M</span>e</h1>
+        <h1 class="sub-title"><span class="color-purple">A</span>bout  <span class="color-purple">M</span>e</h1>
 
-        <p class="about-me-para">Hello! I am <span>Mahhia Kamal Mim </span>, a passionate <span>Computer Science
-            undergraduate</span> from <span>Bangladesh</span>. I am currently pursuing my Bachelor’s degree at Khulna
-        University of Engineering Technology(<span>KUET</span>), where I am developing a strong foundation in
-        programming, algorithms, and advanced computing concepts.</p>
+        <p class="about-me-para">
+  Hello! I am <span class="color-purple">Mahhia Kamal Mim</span>, a passionate
+  <span class="color-purple">Computer Science undergraduate</span> from
+  <span class="color-purple">Bangladesh</span>. I am currently pursuing my Bachelor’s degree at
+  Khulna University of Engineering Technology (<span class="color-purple">KUET</span>), where I am
+  developing a strong foundation in programming, algorithms, and advanced computing concepts.
+</p>
+
     
     <div class="tab-titles">
 
-    <button class="tab-links spark-button active-link" data-tab="skills">Skills
+    <button class="tab-links spark-button   " data-tab="skills">Skills
             
                 <?php 
                         include 'star.php'; 

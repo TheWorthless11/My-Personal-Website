@@ -8,8 +8,8 @@ include 'header.php';
 <div class="header-text">
 
     <h1 class="h3">Hello,I'm </h1>
-    <h1><span>M</span>ahhia <span>K</span>amal <span>M</span>im</h1>
-    <h3 class="h3">I'm a <span id="element"></span></h3>
+    <h1><span class="color-purple">M</span>ahhia <span class="color-purple">K</span>amal <span class="color-purple">M</span>im</h1>
+    <h3 class="h3">I'm a <span id="element" class="color-purple"></span></h3>
 
     <div class="social-icons">
         <span style="--i:6"><a href="https://www.facebook.com/share/192PJmujub/?mibextid=qi2Omg"><i
@@ -29,18 +29,18 @@ include 'header.php';
     </div>
 </div>
 
-<span id="moreAboutMe"><a href="aboutpage.html" class="aboutbtn trans">More About Me</a></span>
+<span id="moreAboutMe"><a href="about.php" class="aboutbtn trans">More About Me</a></span>
 </div>
 
     <!----------------------------------projects----------------------------------->
 
     <div class="padding_of_major_div" id="projects">
         <div class="project_container">
-            <h1 class="sub-title"><span style="font-weight: 00;">M</span>y <span style="font-weight: 100;">P</span>rojects</h1>
+            <h1 class="sub-title"><span class="color-purple">M</span>y <span  class="color-purple">P</span>rojects</h1>
             <div class="projects-list">
                 <!------- 1 ---------->
                 <div class="project">
-                    <img src="sample/binary.jpeg">
+                    <img src="sample/computer.jpeg">
                     <div class="layer">
                         <i class="fa-solid fa-code" style="color: #e4e2ee;"></i>
                         <h2>Digital Clock</h2>
@@ -90,7 +90,7 @@ include 'header.php';
                 </div>
 
             
-            <!-------------------- 5 -->
+            <!--  5  
             <div class="project">
                 <img src="sample/computer.jpeg">
                 <div class="layer">
@@ -101,7 +101,9 @@ include 'header.php';
                 </div>
 
             </div>
-            <!-- 6 -->
+
+            6
+           
             <div class="project">
                 <img src="sample/window.jpeg">
                 <div class="layer">
@@ -110,11 +112,11 @@ include 'header.php';
                         similique. A co</p>
                     <a class="prolink" href="#">learn more</a>
                 </div>
-            </div>
+            </div> -->
             </div>
             <!-- --------------------- -->
 
-            <a href="project.html" class="btn see-more">See more</a>
+            <a href="project.php" class="btn see-more">See more</a>
 
         </div>
 
@@ -126,8 +128,8 @@ include 'header.php';
     <!------------------------------------------------ skill---------------------------- -->
     <div class="padding_of_major_div" id="skill">
         <div class="container-skill">
-            <h1 class="sub-title" style="margin-bottom: 7vw;"><span>S</span>kills</h1>
-            <h1 class="chakra-petch-light-italic">
+            <h1 class="sub-title" style="margin-bottom: 7vw;"><span class="color-purple">S</span>kills</h1>
+            <h1 class="chakra-petch-light-italic programming-heading">
                 &lt;Programming&gt;
             </h1>
             <ul class="honeycomb">
@@ -163,7 +165,7 @@ include 'header.php';
                 </li>
             </ul>
 
-            <h1 class="chakra-petch-light-italic" style="text-align: right;">
+            <h1 class="chakra-petch-light-italic programming-heading-end" style="text-align: right;">
                 &lt;/Programming&gt;
             </h1>
         </div>
@@ -181,24 +183,24 @@ include 'header.php';
                 <div class="logo-container">
                     <img id="logomypic" src="sample/logomypic-contact.jpg" />
                 </div>
-                <h1 class="head_of_contact_font contact_heading1"><span>C</span>onnect </h1>
+                <h1 class="head_of_contact_font contact_heading1"><span class="color-purple">C</span>onnect </h1>
             </div>
 
-            <h1 class="head_of_contact_font contact_heading2"><span>W</span>ith <span>M</span>e</h1>
+            <h1 class="head_of_contact_font contact_heading2"><span class="color-purple">W</span>ith <span class="color-purple">M</span>e</h1>
 
         </div>
 
         <!-- ---------------------------------- -->
 
         <div class="button-line">
-            <button type="submit" class="submitbtn ">Get In <br>  Touch</button>
+            <button  class="submitbtn " onclick="window.location.href='contact.php';">Get In <br>  Touch</button>
         </div>
 
         <div class="contact-info">
             <button class="contact-info-button" style="--clr:#c827b0;"><span><a class="email"
                         href="mailto:mahhiamim@gmail.com">mahhiamim@gmail.com</a></span></button>
             <button class="contact-info-button" style="--clr:#c827b0;"><span><a class="whatsapp"
-                        href="#">Whatsapp</a></span></button>
+                        href="https://wa.me/8801920143968?text=Hello%20I%20saw%20your%20portfolio!">Whatsapp</a></span></button>
         </div>
 
         <!---------------------------------------------------------------- social icons -->

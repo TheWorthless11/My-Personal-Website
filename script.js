@@ -1,33 +1,42 @@
 document.addEventListener("DOMContentLoaded", () => {  //This waits until the entire HTML is loaded,
     const ease = "power4.inOut";
 
-    let tablinks = document.querySelectorAll(".tab-links");
-    let tabcontents = document.querySelectorAll(".tab-contents");
+    const tablinks = document.querySelectorAll('.tab-links');
+const tabcontents = document.querySelectorAll('.tab-contents');
 
+// Hide all tab contents by default
+tabcontents.forEach(tab => {
+  tab.classList.remove('active-content');
+  tab.style.display = 'none';
+});
 
-     // Handle Tab Switching
-    // Add event listeners dynamically
-    tablinks.forEach(
-        (link) => {
-            link.addEventListener("click", (event) => {
-                const tabname = event.currentTarget.getAttribute("data-tab");
-                opentab(tabname, event);
-            });
-        });
+tablinks.forEach(link => {
+  link.addEventListener('click', function() {
+    // Remove active/visible from all
+    tablinks.forEach(l => l.classList.remove('active-link'));
+    tabcontents.forEach(tc => {
+      tc.classList.remove('active-content');
+      tc.style.display = 'none';
+      // Reset li animation state
+      tc.querySelectorAll('li').forEach(li => li.classList.remove('animated'));
+    });
 
-    function opentab(tabname, event) {
-
-        tablinks.forEach((link) => {
-            link.classList.remove("active-link")
-        });
-
-        tabcontents.forEach((content) => {
-            content.classList.remove("active-content")
-        });
-
-        event.currentTarget.classList.add("active-link");//event
-        document.getElementById(tabname).classList.add("active-content");//tabnamae
+    // Make clicked tab active
+    link.classList.add('active-link');
+    const tabname = link.getAttribute('data-tab');
+    const content = document.getElementById(tabname);
+    if (content) {
+      content.classList.add('active-content');
+      content.style.display = 'block';
+      // Animate each li with a stagger
+      const items = content.querySelectorAll('li');
+      items.forEach((li, idx) => {
+        li.classList.remove('animated');
+        setTimeout(() => li.classList.add('animated'), 150 + idx * 120);
+      });
     }
+  });
+});
 
     // Typing Effect
     const element = document.querySelector("#element");

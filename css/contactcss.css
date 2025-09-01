@@ -4,6 +4,8 @@
 }
 
 
+
+
 .row-contact {
     display: flex;
     justify-content: space-between;
@@ -73,6 +75,13 @@ input:focus {
     /* prevent glow or shadow */
 }
 
+/* input:invalid,
+textarea:invalid {
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255,255,255,0.3) !important;
+  outline: none !important;
+} */
+
 .form-group.filled label {
     color: gray;
 }
@@ -128,9 +137,14 @@ li::marker {
 }
 
 .btn:hover {
-    background-color: #e545cd;
-    box-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
-    transform: translateY(-1vw);
+    background: linear-gradient(135deg,
+        #c827b0 0%,
+        #b12499 25%,
+        #8a1c73 50%,
+        #70165a 75%,
+        #500c42 100%);
+    /* box-shadow: 0 0 1.5vw #70165a, 0 0 2.5vw #70165a, 0 0 3.5vw #70165a; */
+    transform: translateY(-0.5vw);
 }
 
 
@@ -346,11 +360,7 @@ li::marker {
         transform: translateY(-10px);
     }
 
-    .btn:hover {
-        background-color: #e545cd;
-        box-shadow: 0 0 5px #c827b0, 0 0 25px #c827b0, 0 0 50px #c827b0;
-        transform: translateY(-5px);
-    }
+
 
     .button-line .line {
 
@@ -595,3 +605,98 @@ li::marker {
         margin-left: 0vw
     }
 }
+
+
+/* ANIMATION INIT STATES */
+.animate-from-left-init {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 0.8s cubic-bezier(.65,.05,.36,1), transform 0.8s cubic-bezier(.65,.05,.36,1);
+}
+.animate-from-right-init {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity 0.8s cubic-bezier(.65,.05,.36,1), transform 0.8s cubic-bezier(.65,.05,.36,1);
+}
+.animate-from-bottom-init {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s cubic-bezier(.65,.05,.36,1), transform 0.8s cubic-bezier(.65,.05,.36,1);
+}
+.animate-fade-up-init {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(.65,.05,.36,1), transform 0.8s cubic-bezier(.65,.05,.36,1);
+}
+
+/* ANIMATION ACTIVE STATES */
+.animate-from-left.animate-active,
+.animate-from-left {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+}
+.animate-from-right.animate-active,
+.animate-from-right {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+}
+.animate-from-bottom.animate-active,
+.animate-from-bottom {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+.animate-fade-up.animate-active,
+.animate-fade-up {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Contact container: fade only */
+.contact-ac-container.fade-init {
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(.65,.05,.36,1);
+}
+.contact-ac-container.fade-in {
+    opacity: 1;
+}
+
+.animate-active {
+    pointer-events: auto;
+}
+
+.submitbtn {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.7s cubic-bezier(.65,.05,.36,1), transform 0.7s cubic-bezier(.65,.05,.36,1);
+}
+.submitbtn.animate-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Get In Touch clickable effect */
+/* Smooth transition for vertical press */
+.submitbtn {
+  transition:
+    opacity 0.7s cubic-bezier(.65,.05,.36,1),
+    transform 0.1s cubic-bezier(.3,.7,.4,1),
+    box-shadow 0.2s;
+}
+
+/* On click: scale down and shift downward vertically */
+.submitbtn:active,
+.submitbtn.pressed {
+  transform: translateY(10px) scale(0.96) !important;
+  box-shadow: 0 0 10px #c827b0, 0 0 20px #721464;
+  background: linear-gradient(135deg,
+        #b12499 0%,
+        #8a1c73 50%,
+        #70165a 75%,
+        #500c42 100%);
+  filter: brightness(1.15);
+}
+.submitbtn.pressed {
+  filter: brightness(1.15);
+  box-shadow: 0 0 25px #c827b0;
+}
+

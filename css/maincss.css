@@ -18,6 +18,8 @@ html {
 
 
 
+
+
 body {
     height: 100%;
     background-color: #000000;
@@ -34,6 +36,40 @@ body {
     width: 100%;
     flex: 1;  
 }
+
+/*-------------------- auto fill solution---------------- */
+
+input[type="text"],
+input[type="email"],
+textarea {
+  background-color: #000 !important;    /* force black */
+  color: #fff !important;               /* white text */
+  caret-color: #fff;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,.3);
+  width: 100%;
+  padding: 1vw 0;
+  font-size: 1.5vw;
+  margin: 2vw 0 6vw 2vw;
+}
+
+/* Chrome / Edge / Safari autofill */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #000 inset !important; /* paint over autofill */
+  -webkit-text-fill-color: #fff !important;                /* white text */
+  background-clip: content-box !important;                 /* clip autofill layer */
+  box-shadow: 0 0 0 1000px #000 inset !important;          /* double ensure */
+}
+
+/* Also on focus / hover */
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+
+
 
 /*-------------------------------------------------- copywrite--------------------------------------------------------------------- */
 .copyright {
@@ -57,22 +93,17 @@ body {
 
 
 @media (max-width: 750px) {
-    .copyright{
-        font-size: 1.1rem;
+    .copyright p{
+        font-size: 6rem;
     }
 }
 
 @media (max-width: 750px) {
-    .copyright{
-        font-size: 1.1rem;
+    .copyright p{
+        font-size: 1rem;
     }
 }
 
-@media (max-width: 550px) {
-    .copyright{
-        font-size: .9rem;
-    }
-}
 
 
 /*----------------------------------------- heading navigation--------------------------------- */
@@ -354,9 +385,7 @@ nav ul li a:hover {
 
 /* -------------------------------------------------------------------------------------------- */
 
-span {
-    color: #c827b0;
-}
+
 .color-purple {
     color: #c827b0;
 }
@@ -479,7 +508,7 @@ span {
 /*------------------------------------- google font----------------------- */
 .barlow-condensed-thin {
     font-family: "Barlow Condensed", sans-serif;
-    font-weight: 1000;
+    font-weight: 100;
     font-style: normal;
     font-size: 20px;
     color: gray;
@@ -521,3 +550,13 @@ span {
     box-shadow: 0 0 1.5vw #70165a, 0 0 2.5vw #70165a, 0 0 3.5vw #70165a;
     transform: translateY(-0.5vw);
 }
+
+@media (max-width: 600px) {
+    .btn {
+        border: 2px solid #c827b0;
+    height: 30px;
+    border-radius: 15px;
+    padding: 18px 16px;
+    font-size: 20px;
+
+}}

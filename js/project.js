@@ -35,6 +35,21 @@
     // See More functionality
     const seeMoreBtn = document.getElementById('see-more-btn');
     if (seeMoreBtn) {
+
+// Animate See More button from bottom when in viewport
+const seeMoreObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                seeMoreBtn.classList.add('animate-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.2 }
+);
+seeMoreObserver.observe(seeMoreBtn);
+
         seeMoreBtn.addEventListener('click', () => {
             document.querySelectorAll('.project-hidden').forEach(el => {
                 el.classList.remove('project-hidden');
@@ -42,5 +57,17 @@
             seeMoreBtn.style.display = 'none';
         });
     }
+
+    const headingWrap = document.querySelector('.projects-intro .intro-heading-wrap');
+  if (headingWrap) {
+    setTimeout(() => headingWrap.classList.add('animate-in'), 150);
+  }
+
+  // Animate logo from right
+  const logo = document.querySelector('.logo-floating-container');
+  if (logo) {
+    setTimeout(() => logo.classList.add('animate-in'), 500);
+  }
+
 
     });

@@ -12,3 +12,4 @@ $stmt->bind_param('ss', $username, $hash);
 $stmt->execute();
 
 echo "Admin user created. Delete this file now.";
+admin

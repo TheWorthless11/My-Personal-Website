@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+.cookie-wrapper{
+position: fixed;
+bottom: 0px;
+ left: 75vw;       /* stick to left edge */
+  right: 0;      /* stick to right edge */
+  width: auto;
+height: auto;
+background: #fff;
+ padding: 10px 14px;
+border-radius: 15px;
+box-shadow: 1px 7px 14px -5px rgba(0,0,0,0.15);
+text-align: center;
+z-index: 3;
+ /* ENTRY: slide up after a delay; 'backwards' prevents the initial flash */
+  animation: cookie-slide-up 0.6s ease var(--cookie-delay, 1s) backwards;
+
+  /* EXIT: when .hide is added, transition down */
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  will-change: transform, opacity;
+
+/* transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  will-change: transform, opacity;  */
+}
+
+.cookie-wrapper.is-open {
+  /* ENTRY animation */
+  animation: cookie-slide-up 0.6s ease var(--cookie-delay, 0s) both;
+}
+
+@keyframes cookie-slide-up{
+  0%   { transform: translateY(120%); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+.cookie-wrapper.is-closing {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+::selection{
+color: #fff;
+background: #FCBA7F;
+}
+.cookie-wrapper img{
+max-width: 50px;
+}
+.cookie-content header{
+ font-size: 18px;   /* smaller heading */
+  font-weight: 600;
+  margin-bottom: 4px; /* tighter spacing */
+}
+.cookie-content{
+margin-top: 3px;
+}
+.cookie-content p{
+color: #858585;
+  font-size: 13px;   /* smaller text */
+  margin: 3px 0 10px 0; /* reduce spacing */
+}
+.cookie-buttons{
+display: flex;
+align-items: center;
+justify-content: center;
+ gap: 12px;
+}
+.cookie-buttons button{
+padding: 6px 14px;   /* slimmer buttons */
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+  color: #fff;
+  background: #FCBA7F;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.cookie-buttons button:hover{
+transform: scale(0.97);
+}
+.cookie-item{
+margin-bottom: 10px;
+}
+
+@media (max-width: 1250px) {
+  .cookie-wrapper{
+  left: 70vw;
+  }
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .cookie-wrapper {
+    right: 0px;
+    left: 60vw;
+    width: auto;
+    height: auto;
+    padding: 10px;
+    border-radius: 15px;
+  }
+
+  .cookie-wrapper img {
+    max-width: 40px;
+  }
+
+  .cookie-content header {
+    font-size: 15px;
+  }
+
+  .cookie-content p {
+    font-size: 12px;
+    margin: 0 0 ;
+  }
+
+  .cookie-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .cookie-buttons button {
+    font-size: 12px;
+    padding: 10px 30px;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .cookie-wrapper{
+    left:50vw
+  }
+}
+
+@media (max-width: 480px) {
+  .cookie-wrapper {
+    right: 0px;
+    left: 45vw;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .cookie-wrapper img {
+    max-width: 30px;
+  }
+
+  .cookie-content header {
+    font-size: 12px;
+  }
+
+  .cookie-content p {
+    font-size: 10px;
+  }
+
+  .cookie-buttons {
+    gap: 6px;
+     margin-bottom: 4px ;
+  }
+
+  .cookie-buttons button {
+    font-size: 10px;
+    padding: 6px 30px;
+  }
+
+}
+
+@media (max-width: 369px) {
+  .cookie-wrapper {
+    left: 30vw;
+  }
+
+}

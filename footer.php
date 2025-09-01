@@ -23,30 +23,30 @@
 
 <?php if ($pageTitle === "Home"): ?>
 <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script><!-- for typing animation -->
+<script src="js/home-trans.js"></script>
 <?php endif; ?>
 
 
 
 <script src="script.js"></script>
 <script src="glowing-button.js"></script>
-<script src="js/project2.js"></script>
+<script src="js/project.js"></script>
 
-<!-------------------------------------------------------------------------- for side menu--------------------------------- -->
-<script>
-    const checkbox = document.getElementById('checkbox');
-    const nav = document.querySelector('nav');
 
-    checkbox.addEventListener('change', () => {
-        if (checkbox.checked) {
-            nav.classList.remove('menu-close');
-            nav.classList.add('menu-open');
-        } else {
-            nav.classList.remove('menu-open');
-            nav.classList.add('menu-close');
-        }
-    });
-</script>
-<!-------------------------------------------------------------------------------------------------------------------------------  -->
+<?php if ($pageTitle === "ContactMe"): ?>
+<script src="js/contact.js"></script>
+<script src="js/cookie.js"></script>
+<script src="js/contact-anim.js" defer></script>
+
+<?php endif; ?>
+
+<?php if ($pageTitle === "AboutMe"): ?>
+<script src="js/about-trans.js"></script>
+<?php endif; ?>
+
+
+<script src="js/sidemenu.js"></script>
+
 </body>
 
 </html>

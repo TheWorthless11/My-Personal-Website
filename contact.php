@@ -4,7 +4,6 @@ include 'header.php';
 ?>
 
 
-            <!-- new div start-->
             <div class="row-contact">
                 <div class="contact-left">
 
@@ -23,36 +22,39 @@ include 'header.php';
                     </h1>
 
 
-                    <form action="database.php" method="post">
+                    <form id="contactForm" action="database.php" method="post" >
                         <ul>
                             <li class="form-group">
                                 <label for="name">What's your name?</label><br />
-                                <input type="text" id="name" name="name" placeholder="Your name" />
+                                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
                             </li>
 
                             <li class="form-group">
                                 <label for="email">What's your E-mail?</label><br />
-                                <input type="email" id="email" name="email" placeholder="example@gmail.com" />
+                                <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" required />
                             </li>
 
                             <li class="form-group">
                                 <label for="service">What services are you looking for?</label><br />
                                 <input type="text" id="service" name="service"
-                                    placeholder="e.g. Web Design, App Design etc" />
+                                    placeholder="e.g. Web Design, App Design etc" autocomplete="off" required />
                             </li>
 
                             <li class="form-group">
                                 <label for="message">Your message</label><br />
                                 <textarea id="message" name="message" placeholder="Write your message"
-                                    rows="7"></textarea>
+                                    rows="7" required></textarea>
                             </li>
                         </ul>
+
+                        <div class="button-line">
+                        <div class="line"></div>
+                        <button type="submit" class="btn submitbtn" id="submitBtn">Send it</button>
+                    </div>
+                    
                     </form>
 
-                    <div class="button-line">
-                        <div class="line"></div>
-                        <button type="submit" class="btn submitbtn">Send it</button>
-                    </div>
+                    
                 </div>
 
                 <!-- ppppppppppppp -->
@@ -66,7 +68,7 @@ include 'header.php';
 
 
 
-                        <div class="social-ac-container">
+                        <div class="social-ac-container ">
                             <div class="social">
                                 <p class="barlow-condensed-thin">S</p>
                                 <p class="barlow-condensed-thin">O</p>
@@ -89,7 +91,7 @@ include 'header.php';
                             </div>
                         </div>
 
-                        <div class="contact-ac-container">
+                        <div class="contact-ac-container ">
                             <div class="contact">
                                 <p class="barlow-condensed-thin">C</p>
                                 <p class="barlow-condensed-thin">O</p>
@@ -122,6 +124,23 @@ include 'header.php';
 
             <!-- new div end-->
 
+<!-- Cookie Consent Banner -->
+<div class="cookie-wrapper " data-cookie-delay="2000" hidden>
+<img src="sample/cookie-512.png" alt="">
+<div class="cookie-content">
+<header>Cookies Consent</header>
+<p>This portfolio uses essential cookies to function and to save your preferences. No third-party tracking.</p>
+
+<div class="cookie-buttons">
+    <button id="cookie-accept" class="cookie-item">Accept</button>
+    <button id="cookie-decline" class="cookie-item">Decline</button>
+</div>
+</div>
+</div>
+
+
+
 
 
             <?php include 'footer.php'; ?>
+

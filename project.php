@@ -45,8 +45,10 @@ while($row = $result->fetch_assoc()):
                 <?php endif; ?>
             </div>
             <?php if (isAdmin()): ?>
-                <a href="admin/edit_project.php?id=<?php echo $row['id']; ?>" class="btn">Edit</a>
-                <a href="admin/delete_project.php?id=<?php echo $row['id']; ?>" class="btn">Delete</a>
+                <div class="project-links-admin">
+                    <a href="admin/edit_project.php?id=<?php echo $row['id']; ?>" class="btn">Edit</a>
+                    <a href="admin/delete_project.php?id=<?php echo $row['id']; ?>" class="btn">Delete</a>
+                </div>
             <?php endif; ?>
         </div>
         <?php else: ?>
@@ -59,8 +61,10 @@ while($row = $result->fetch_assoc()):
                 <?php endif; ?>
             </div>
             <?php if (isAdmin()): ?>
-                <a href="admin/edit_project.php?id=<?php echo $row['id']; ?>" class="btn">Edit</a>
-                <a href="admin/delete_project.php?id=<?php echo $row['id']; ?>" class="btn">Delete</a>
+                <div class="project-links-admin">
+                    <a href="admin/edit_project.php?id=<?php echo $row['id']; ?>" class="btn">Edit</a>
+                    <a href="admin/delete_project.php?id=<?php echo $row['id']; ?>" class="btn">Delete</a>
+                </div>
             <?php endif; ?>
         </div>
         <div class="project-image slide-from-right">
@@ -71,13 +75,16 @@ while($row = $result->fetch_assoc()):
     </div>
 <?php $i++; endwhile; ?>
 <?php if ($i > 5): ?>
-    <div style="text-align:center; margin-top:2em;">
+    <div class="project-actions-wrapper">
         <button id="see-more-btn" class="btn">See More</button>
+        <?php if (isAdmin()): ?>
+            <a href="admin/add_project.php" class="btn">Add New Project</a>
+        <?php endif; ?>
+    </div>
+<?php elseif (isAdmin()): ?>
+    <div class="project-actions-wrapper">
+        <a href="admin/add_project.php" class="btn" id="addmoree">Add New Project</a>
     </div>
 <?php endif; ?>
-<?php if (isAdmin()): ?>
-    <a href="admin/add_project.php" class="btn">Add New Project</a>
-<?php endif; ?>
 </div>
-
 <?php include 'footer.php'; ?>
