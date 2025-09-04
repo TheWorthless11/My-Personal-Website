@@ -17,7 +17,7 @@
 </head>
 
 <body>
-<!-- <div class="transition">
+<div class="transition">
 <div class="transition-row row-1">
     <div class="block"></div>
     <div class="block"></div>
@@ -32,14 +32,18 @@
     <div class="block"></div>
     <div class="block"></div>
 </div>
-</div> -->
+</div>
 
 
 
     <!-------------------------------------- navigation------------------------ -->
     <header id="header">
 
-    <img src="sample/logo.png" class="logo" />
+        <a href="login.php" class="logo-link" title="Login">
+        <img src="sample/logo.png" class="logo" alt="Logo" />
+    </a>
+
+    <!-- <img src="sample/logo.png" class="logo" /> -->
 
     <input type="checkbox" id="checkbox">
     <label for="checkbox" class="bars">

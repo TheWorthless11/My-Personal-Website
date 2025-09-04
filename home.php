@@ -135,31 +135,31 @@ include 'header.php';
             <ul class="honeycomb">
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/c.svg">
-                    <div class="honeycomb-cell_title">Web Design</div>
+                    <div class="honeycomb-cell_title">C Programming</div>
                 </li>
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/c++.svg">
-                    <div class="honeycomb-cell_title">Graphic Design</div>
+                    <div class="honeycomb-cell_title">C++ Programming</div>
                 </li>
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/java.svg">
-                    <div class="honeycomb-cell_title">Illustration</div>
+                    <div class="honeycomb-cell_title">Java Programming</div>
                 </li>
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/html5.svg">
-                    <div class="honeycomb-cell_title">Motion Graphics </div>
+                    <div class="honeycomb-cell_title">HTML</div>
                 </li>
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/css.svg">
-                    <div class="honeycomb-cell_title">3D Animation</div>
+                    <div class="honeycomb-cell_title">CSS</div>
                 </li>
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/js.svg">
-                    <div class="honeycomb-cell_title">Cinematic 4D</div>
+                    <div class="honeycomb-cell_title">JavaScript Programming</div>
                 </li>
                 <li class="honeycomb-cell">
                     <img class="honeycomb-cell_image" src="imageforhoneycomb/python.svg">
-                    <div class="honeycomb-cell_title">Share Design</div>
+                    <div class="honeycomb-cell_title">Python Programming</div>
                 </li>
                 <li class="honeycomb-cell honeycomb_placeholder">
                 </li>
