@@ -97,7 +97,7 @@ span {
     opacity: 0;
     transform: translateY(6vw);
     transition: opacity 0.6s cubic-bezier(.4,1.2,.6,1), transform 0.6s cubic-bezier(.4,1.2,.6,1);
-    height: 15vw;
+    min-height: max(15vw, 240px);
     width: 80vw;
     margin: 0 auto;
 }
@@ -135,9 +135,10 @@ span {
     width: 320px;
     min-width: 320px;
     max-width: 320px;
-    height: 240px;
+    height: auto;
     min-height: 240px;
-    max-height: 240px;
+    max-height: none;
+    align-self: stretch;
     position: relative;
     overflow: hidden;
     border-radius: 0;

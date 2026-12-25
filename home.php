@@ -40,56 +40,45 @@ include 'header.php';
             <div class="projects-list">
                 <!------- 1 ---------->
                 <div class="project">
-                    <img src="sample/computer.jpeg">
+                    <img src="sample/projects/upside-down.jpg" alt="Upside Down: Tactical Escape">
                     <div class="layer">
-                        <i class="fa-solid fa-code" style="color: #e4e2ee;"></i>
-                        <h2>Digital Clock</h2>
-                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
-                            similique. A co</p>
-                        <a class="prolink" href="#">learn more</a>
+                        <i class="fa-solid fa-gamepad"></i>
+                        <h2>Upside Down: Tactical Escape</h2>
+                        <p>A maze escape game where AI plays both sides.</p>
+                        <a class="prolink" href="https://github.com/TheWorthless11/upside-down-chase" target="_blank" rel="noopener">learn more</a>
                     </div>
-
-
                 </div>
                 <!------- 2 ---------->
                 <div class="project">
-
-                    <img src="sample/binary2.jpeg">
-
+                    <img src="sample/projects/inventory.png" alt="Inventory Management System">
                     <div class="layer">
-                        <i class="fa-solid fa-crop-simple"></i>
-                        <h2>2D Shooting Game</h2>
-                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
-                            similique. A co</p>
-                        <a class="prolink" href="#">learn more</a>
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <h2>Inventory Management System</h2>
+                        <p>A Spring Boot web app for managing products and categories.</p>
+                        <a class="prolink" href="https://github.com/TheWorthless11/inventory-management" target="_blank" rel="noopener">learn more</a>
                     </div>
-
                 </div>
                 <!------- 3 ---------->
                 <div class="project">
-                    <img src="sample/binary3.jpeg">
+                    <img src="sample/projects/sml.png" alt="Space Mission Language">
                     <div class="layer">
-                        <i class="fa-brands fa-app-store"></i>
-                        <h2>Desktop APP</h2>
-                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
-                            similique. A co</p>
-                        <a class="prolink" href="#">learn more</a>
+                        <i class="fa-solid fa-rocket"></i>
+                        <h2>Space Mission Language</h2>
+                        <p>A small programming language with its own compiler.</p>
+                        <a class="prolink" href="https://github.com/TheWorthless11/space-mission-language" target="_blank" rel="noopener">learn more</a>
                     </div>
-
                 </div>
                 <!------- 4 ---------->
                 <div class="project">
-                    <img src="sample/computer2.jpeg">
+                    <img src="sample/projects/hayat-hadiah.png" alt="Hayat Hadiah">
                     <div class="layer">
-                        <h2>Mini Computer</h2>
-                        <p>Lorem ipsum dolor sit amReiciendis ullam quidem aliquam labore nihil eligendi eaque ad
-                            similique. A co</p>
-                        <a class="prolink" href="#">learn more</a>
+                        <i class="fa-solid fa-moon"></i>
+                        <h2>Hayat Hadiah</h2>
+                        <p>An Islamic lifestyle web app built with Laravel.</p>
+                        <a class="prolink" href="https://github.com/TheWorthless11/Hayat_Hadiah" target="_blank" rel="noopener">learn more</a>
                     </div>
-
                 </div>
 
-            
             <!--  5  
             <div class="project">
                 <img src="sample/computer.jpeg">

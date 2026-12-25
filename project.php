@@ -43,6 +43,9 @@ while($row = $result->fetch_assoc()):
                 <?php if (!empty($row['more_link'])): ?>
                     <a href="<?php echo htmlspecialchars($row['more_link']); ?>" class="more-link" target="_blank">More</a>
                 <?php endif; ?>
+                <?php if (!empty($row['commits_link'])): ?>
+                    <a href="<?php echo htmlspecialchars($row['commits_link']); ?>" class="more-link" target="_blank">My commits</a>
+                <?php endif; ?>
             </div>
             <?php if (isAdmin()): ?>
                 <div class="project-links-admin">
@@ -58,6 +61,9 @@ while($row = $result->fetch_assoc()):
             <div class="project-links">
                 <?php if (!empty($row['more_link'])): ?>
                     <a href="<?php echo htmlspecialchars($row['more_link']); ?>" class="more-link" target="_blank">More</a>
+                <?php endif; ?>
+                <?php if (!empty($row['commits_link'])): ?>
+                    <a href="<?php echo htmlspecialchars($row['commits_link']); ?>" class="more-link" target="_blank">My commits</a>
                 <?php endif; ?>
             </div>
             <?php if (isAdmin()): ?>
