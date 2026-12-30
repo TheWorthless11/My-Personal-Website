@@ -3,23 +3,24 @@ require __DIR__ . '/includes/db.php';
 
 $error = '';
 $success = '';
+$formError = '';
 $token = $_GET['token'] ?? '';
 if (!$token) {
     $error = "Invalid token.";
 } else {
     $stmt = $conn->prepare('SELECT id, reset_token_expiry FROM users WHERE reset_token=?');
-    $stmt->bind_param('s', $token);
-    $stmt->execute();
-    $user = $stmt->get_result()->fetch_assoc();
+    $stmt->execute([$token]);
+    $user = $stmt->fetch();
     if (!$user) {
         $error = "Invalid or expired token.";
     } else if (strtotime($user['reset_token_expiry']) < time()) {
         $error = "Token expired. Please request a new password reset.";
-    } else if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_password'])) {
+    } else if ($_SERVER['REQUEST_METHOD'] === 'POST' && strlen($_POST['new_password'] ?? '') < 12) {
+        $formError = "Use at least 12 characters.";
+    } else if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $new_password = password_hash($_POST['new_password'], PASSWORD_DEFAULT);
         $stmt = $conn->prepare('UPDATE users SET password=?, reset_token=NULL, reset_token_expiry=NULL WHERE id=?');
-        $stmt->bind_param('si', $new_password, $user['id']);
-        $stmt->execute();
+        $stmt->execute([$new_password, $user['id']]);
         $success = "Your password has been reset. You can now login.";
     }
 }
@@ -123,10 +124,11 @@ if (!$token) {
     <?php if ($error): ?><div class="error-message"><?= htmlspecialchars($error) ?></div><?php endif; ?>
     <?php if ($success): ?><div class="success-message"><?= htmlspecialchars($success) ?></div><?php endif; ?>
     <?php if (!$error && !$success): ?>
+      <?php if ($formError): ?><div class="error-message"><?= $formError ?></div><?php endif; ?>
       <form method="post">
         <div class="form-group">
-          <label for="new_password">New Password</label>
-          <input id="new_password" name="new_password" type="password" required>
+          <label for="new_password">New Password (at least 12 characters)</label>
+          <input id="new_password" name="new_password" type="password" minlength="12" autocomplete="new-password" required>
         </div>
         <button type="submit">Reset Password</button>
       </form>

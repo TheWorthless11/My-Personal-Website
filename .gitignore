@@ -1,0 +1,2 @@
+# The live database holds private messages
+data/*.sqlite*

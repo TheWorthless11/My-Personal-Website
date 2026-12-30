@@ -1,18 +1,8 @@
 <?php
-// Start a secure session before any output
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path' => '/',
-        'domain' => $_SERVER['HTTP_HOST'],
-        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
-        'httponly' => true,
-        'samesite' => 'Lax'
-    ]);
-    session_start();
-}
-require __DIR__ . '/includes/db.php';
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/db.php';
+require __DIR__ . '/includes/config.php';
+require __DIR__ . '/includes/rate_limit.php';
 
 $error = '';
 $success = '';
@@ -22,41 +12,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['username']) && isset($_POST['password'])) {
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
-        $stmt = $conn->prepare('SELECT id, username, password, role FROM users WHERE username = ?');
-        $stmt->bind_param('s', $username);
-        $stmt->execute();
-        $user = $stmt->get_result()->fetch_assoc();
-        if ($user && password_verify($password, $user['password'])) {
+        $stmt = $conn->prepare('SELECT id, username, password, role FROM users WHERE username = ? OR email = ?');
+        $stmt->execute([$username, $username]);
+        $user = $stmt->fetch();
+        if (is_rate_limited($conn, 'login', 10)) {
+            $error = 'Too many tries. Please wait 10 minutes.';
+        } elseif ($user && password_verify($password, $user['password'])) {
             session_regenerate_id(true);
             $_SESSION['user_id']    = $user['id'];
             $_SESSION['username']   = $user['username'];
             $_SESSION['user_role']  = $user['role'];
-            header('Location: /portfolio/project.php');
+            header('Location: admin/messages.php');
             exit();
         } else {
+            record_attempt($conn, 'login');
             $error = 'Invalid username or password.';
         }
     }
     // Forgot password
     if (isset($_POST['forgot_email'])) {
         $forgot_email = trim($_POST['forgot_email']);
-        $stmt = $conn->prepare('SELECT id FROM users WHERE username = ? OR email = ?');
-        $stmt->bind_param('ss', $forgot_email, $forgot_email);
-        $stmt->execute();
-        $user = $stmt->get_result()->fetch_assoc();
-        if ($user) {
+        $stmt = $conn->prepare('SELECT id, email FROM users WHERE username = ? OR email = ?');
+        $stmt->execute([$forgot_email, $forgot_email]);
+        $user = $stmt->fetch();
+        if ($user && !is_rate_limited($conn, 'reset', 3)) {
+            record_attempt($conn, 'reset');
             $token = bin2hex(random_bytes(32));
             $expiry = date('Y-m-d H:i:s', time() + 3600); // 1 hour
             $stmt = $conn->prepare('UPDATE users SET reset_token=?, reset_token_expiry=? WHERE id=?');
-            $stmt->bind_param('ssi', $token, $expiry, $user['id']);
-            $stmt->execute();
+            $stmt->execute([$token, $expiry, $user['id']]);
             // Send email
-            $reset_link = 'http://' . $_SERVER['HTTP_HOST'] . '/portfolio/reset_password.php?token=' . $token;
+            $reset_link = SITE_URL . '/reset_password.php?token=' . $token;
             $subject = "Password Reset Request";
             $message = "Click the following link to reset your password:\n$reset_link\n\nIf you did not request this, ignore this email.";
-            $headers = "From: noreply@" . $_SERVER['HTTP_HOST'];
-            // Change to your actual email if needed
-            mail($forgot_email, $subject, $message, $headers);
+            $headers = "From: noreply@" . parse_url(SITE_URL, PHP_URL_HOST);
+            if (!@mail($user['email'], $subject, $message, $headers)) {
+                error_log('The password reset email could not be sent.');
+            }
             $success = "If this email/username exists, a password reset link has been sent.";
         } else {
             $success = "If this email/username exists, a password reset link has been sent.";

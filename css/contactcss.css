@@ -679,8 +679,20 @@ li::marker {
 .submitbtn {
   transition:
     opacity 0.7s cubic-bezier(.65,.05,.36,1),
-    transform 0.1s cubic-bezier(.3,.7,.4,1),
+    transform 0.3s cubic-bezier(.3,.7,.4,1),
     box-shadow 0.2s;
+}
+
+/* On hover: shift up. !important is needed to beat the .animate-from-bottom reveal rule */
+.submitbtn:hover {
+  transform: translateY(-15px) !important;
+}
+/* Keeps the hover active at the bottom edge after the button moves up, so it doesn't flicker */
+.submitbtn:hover::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -15px 0;
+  border-radius: 50%;
 }
 
 /* On click: scale down and shift downward vertically */

@@ -47,6 +47,12 @@ include 'header.php';
                             </li>
                         </ul>
 
+                        <!-- Spam trap: hidden from people, filled in by bots -->
+                        <div style="position:absolute;left:-9999px" aria-hidden="true">
+                            <label for="website">Leave this empty</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                        </div>
+
                         <div class="button-line">
                         <div class="line"></div>
                         <button type="submit" class="btn submitbtn" id="submitBtn">Send it</button>
@@ -109,10 +115,10 @@ include 'header.php';
                                         href="mailto:mahhiamim@gmail.com">mahhiamim@gmail.com</a>
                                 </p> <br>
                                 <p>
-                                    <i class="fa-brands fa-whatsapp"></i><a class="whatsapp" href="#">Whatsapp</a>
+                                    <i class="fa-brands fa-whatsapp"></i><a class="whatsapp" href="https://wa.me/8801970396814" target="_blank" rel="noopener">Whatsapp</a>
                                 </p> <br>
                                 <p>
-                                    <i class="fa-brands fa-telegram"></i><a href="#">Telegram</a>
+                                    <i class="fa-brands fa-telegram"></i><a href="https://t.me/+8801970396814" target="_blank" rel="noopener">Telegram</a>
                                 </p>
 
                                 <p></p>

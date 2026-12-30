@@ -1,18 +1,13 @@
 <?php
-include '../includes/db.php';
-include '../includes/auth.php';
+require __DIR__ . '/../includes/auth.php';
+require_admin();
 
-if (!isAdmin()) {
-    header("Location: ../project.php");
-    exit();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
+    require __DIR__ . '/../includes/db.php';
+    $stmt = $conn->prepare('DELETE FROM projects WHERE id = ?');
+    $stmt->execute([(int) ($_POST['id'] ?? 0)]);
 }
 
-$id = $_GET['id'];
-
-$stmt = $conn->prepare("DELETE FROM projects WHERE id = ?");
-$stmt->bind_param("i", $id);
-$stmt->execute();
-
-header("Location: ../project.php");
+header('Location: ../project.php');
 exit();
-?>

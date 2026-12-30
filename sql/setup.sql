@@ -1,37 +1,43 @@
--- Sets up the databases this site needs, with the project list. Run once on a new computer.
-CREATE DATABASE IF NOT EXISTS portfolio CHARACTER SET utf8mb4;
-CREATE DATABASE IF NOT EXISTS contact_form CHARACTER SET utf8mb4;
-
-CREATE TABLE IF NOT EXISTS portfolio.users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(100) UNIQUE,
-  email VARCHAR(255) UNIQUE,
-  password VARCHAR(255),
-  role VARCHAR(50) DEFAULT 'user',
-  reset_token VARCHAR(255),
-  reset_token_expiry DATETIME
+-- Creates the site's SQLite tables and project list.
+-- includes/db.php runs this by itself when data/portfolio.sqlite doesn't exist yet.
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE COLLATE NOCASE,
+  email TEXT UNIQUE COLLATE NOCASE,
+  password TEXT,
+  role TEXT DEFAULT 'user',
+  reset_token TEXT,
+  reset_token_expiry TEXT
 );
 
-CREATE TABLE IF NOT EXISTS portfolio.projects (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(255) NOT NULL,
+CREATE TABLE projects (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
   description TEXT,
-  image_path VARCHAR(255),
-  more_link VARCHAR(500),
-  commits_link VARCHAR(500),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  image_path TEXT,
+  more_link TEXT,
+  commits_link TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS contact_form.contact_form (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(255),
-  email VARCHAR(255),
-  service VARCHAR(255),
+-- Messages from the contact page. Times are in UTC.
+CREATE TABLE contact_form (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  email TEXT,
+  service TEXT,
   message TEXT,
-  time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  time TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO portfolio.projects (title, description, image_path, more_link, created_at) VALUES
+-- Recent form submissions and failed logins, used to block spam. Cleared after 10 minutes.
+CREATE TABLE rate_limits (
+  action TEXT NOT NULL,
+  ip TEXT NOT NULL,
+  time INTEGER NOT NULL
+);
+
+INSERT INTO projects (title, description, image_path, more_link, created_at) VALUES
 ('AgriGenie', 'A team-built online marketplace where farmers sell crops directly to buyers. It includes crop disease detection from photos, price forecasts, weather alerts and chat. Built with Django and TensorFlow.', 'sample/projects/agrigenie.png', '', '2026-12-25'),
 ('Bananriti: Bangla Spelling Correction', 'A team project that corrects Bangla spelling mistakes using a statistical noisy channel model in Python. I built most of it, from collecting 10,000 news sentences to testing the results. Next step: a BanglaT5 model.', 'sample/projects/bananriti.png', 'https://github.com/tasnim-nz/Bangla_spelling_correction_NLP', '2026-09-19'),
 ('Upside Down: Tactical Escape', 'A maze escape game inspired by Stranger Things, where AI plays both sides. Eleven plans her moves with Monte Carlo Tree Search, while the Demogorgons hunt her with Minimax and Alpha-Beta pruning.', 'sample/projects/upside-down.jpg', 'https://github.com/TheWorthless11/upside-down-chase', '2026-04-29'),
@@ -46,5 +52,7 @@ INSERT INTO portfolio.projects (title, description, image_path, more_link, creat
 ('Space Invaders Game', 'A console version of the classic space shooter that saves scores to a file. Built in C++ with object-oriented programming.', 'sample/projects/space-invaders.png', 'https://github.com/TheWorthless11/OOP_lab_project_-Space_Invaders_Game-', '2023-10-01'),
 ('Store Management System', 'A console program where suppliers add products, staff restock them and buyers make purchases. Built in C++ with object-oriented programming.', 'sample/projects/store-management.png', 'https://github.com/TheWorthless11/OOP_project1', '2023-08-08');
 
-UPDATE portfolio.projects SET commits_link = 'https://github.com/tasnim-nz/Bangla_spelling_correction_NLP/commits?author=TheWorthless11'
+UPDATE projects SET commits_link = 'https://github.com/tasnim-nz/Bangla_spelling_correction_NLP/commits?author=TheWorthless11'
 WHERE title = 'Bananriti: Bangla Spelling Correction';
+
+PRAGMA user_version = 1;

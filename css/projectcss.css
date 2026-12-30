@@ -430,6 +430,10 @@ display: flex;
     margin-top: 1em;
 }
 
+.project-links-admin form {
+    display: contents;
+}
+
 .project-box.left-img .project-links-admin {
     justify-content: flex-end;  /* Align to right if image is left */
 }
