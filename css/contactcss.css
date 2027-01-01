@@ -97,6 +97,7 @@ li::marker {
 
 ::placeholder {
     font-size: 1.5vw;
+    color: #a594ab; /* readable on the waves too */
 }
 
 .button-line {
@@ -108,7 +109,6 @@ li::marker {
 
 #message {
     width: 100%;
-    background-color: black;
     color: white;
     font-size: 1.5vw;
     border: none;
@@ -130,19 +130,17 @@ li::marker {
     padding: 6vw 3vw;
     font-size: 1.5vw;
     cursor: pointer;
-    background-color: #721464;
+    /* the colours for pointing at it are a tiny picture that waits here at size 0. A css gradient
+       made the whole page stop for half a second the first time. Keep no-repeat: without it
+       Firefox leaves the purple out */
+    background: #721464 url(../sample/home/button-fade.webp) 0 0 / 0 0 no-repeat;
     position: absolute;
     right: 3vw;
     transform: translateY(35%);
 }
 
 .btn:hover {
-    background: linear-gradient(135deg,
-        #c827b0 0%,
-        #b12499 25%,
-        #8a1c73 50%,
-        #70165a 75%,
-        #500c42 100%);
+    background: #721464 url(../sample/home/button-fade.webp) 0 0 / 100% 100% no-repeat;
     /* box-shadow: 0 0 1.5vw #70165a, 0 0 2.5vw #70165a, 0 0 3.5vw #70165a; */
     transform: translateY(-0.5vw);
 }
@@ -700,11 +698,7 @@ li::marker {
 .submitbtn.pressed {
   transform: translateY(10px) scale(0.96) !important;
   box-shadow: 0 0 10px #c827b0, 0 0 20px #721464;
-  background: linear-gradient(135deg,
-        #b12499 0%,
-        #8a1c73 50%,
-        #70165a 75%,
-        #500c42 100%);
+  background-size: 100% 100%;
   filter: brightness(1.15);
 }
 .submitbtn.pressed {
@@ -712,3 +706,130 @@ li::marker {
   box-shadow: 0 0 25px #c827b0;
 }
 
+
+
+/* ---- The button breathes: it slowly grows and shrinks, and the light around it swells with it.
+        This uses "scale", so it does not get in the way of the moves above (they use "transform") ---- */
+.submitbtn {
+  animation: breatheButton 4.8s ease-in-out infinite;
+}
+
+.submitbtn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  box-shadow: 0 0 38px 7px rgb(240 64 190 / .62), 0 0 110px 30px rgb(212 40 176 / .42);
+  opacity: .5;
+  animation: breatheLight 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes breatheButton {
+  0%, 100% { scale: 1; }
+  45% { scale: 1.075; }
+}
+
+@keyframes breatheLight {
+  0%, 100% { opacity: .2; }
+  45% { opacity: 1; }
+}
+
+
+/* ---- The two hills of this page (the rest of the background is in maincss.css) ---- */
+.page-bg .hill-left {
+  bottom: calc(-18 * var(--s));
+  width: calc(740 * var(--s));
+}
+
+.page-bg .hill-right {
+  bottom: calc(-18 * var(--s));
+  width: calc(683 * var(--s));
+}
+
+/* ---- Things that float in the empty places ---- */
+.float-plane {
+  --width: 400;
+  --slow: 8s;
+  --dx: 16;
+  --turn: 5deg;
+  left: 56vw;
+  top: calc(var(--header-h) + 1.4vw);
+}
+
+.float-plane svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: #f96bd9;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 11 8;
+}
+
+.float-plane img {
+  position: absolute;
+  left: 61%;
+  top: 0;
+  width: 42%;
+  height: auto;
+}
+
+
+.float-mail {
+  width: 8.4vw; /* the margin beside the form is 12vw */
+  --slow: 7s;
+  --turn: -8deg;
+  left: 1.6vw;
+  top: 43%;
+}
+
+.float-planet {
+  --width: 250;
+  --slow: 14s;
+  --dx: -14;
+  right: calc(-106 * var(--s));
+  top: 67%;
+}
+
+@media (max-width: 830px) {
+  /* calmer behind the form */
+  .page-bg .hill-left,
+  .page-bg .hill-right {
+    opacity: .6;
+  }
+
+  .float-plane {
+    --width: 270;
+    left: auto;
+    right: 5vw;
+    top: 246px; /* beside "Great Together" */
+  }
+
+  .float-planet {
+    left: -84px;
+    right: auto;
+    top: 66%;
+    scale: -1 1; /* its light side faces the page */
+  }
+}
+
+@media (max-width: 545px) {
+  .float-plane {
+    --width: 250;
+    right: 12px;
+    top: 428px; /* under the photo, beside the title */
+  }
+
+  .float-mail {
+    width: 80px;
+    left: auto;
+    right: 20px;
+    top: 83%; /* beside WhatsApp and Telegram */
+  }
+
+  .float-planet {
+    top: 70%;
+  }
+}

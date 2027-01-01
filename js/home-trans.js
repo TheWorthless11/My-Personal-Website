@@ -1,160 +1,69 @@
 document.addEventListener("DOMContentLoaded", () => {
-// --- 1. Glow image from right ---
-const glow = document.querySelector('.glow-img');
-if (glow) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      glow.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(glow);
-}
+const stayStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// --- 2. My Projects title from left ---
-const projectTitle = document.querySelector('#projects .sub-title');
-if (projectTitle) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      projectTitle.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(projectTitle);
-}
+// --- 1. Intro photo: shown once it has fully loaded, so it never appears half drawn ---
+const portrait = document.querySelector('.hero-portrait');
+portrait.querySelector('img').decode().catch(() => {}).then(() => portrait.classList.add('is-ready'));
 
-// --- 3. Skills title from right ---
-const skillTitle = document.querySelector('#skill .sub-title');
-if (skillTitle) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      skillTitle.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(skillTitle);
-}
-
-// --- 4. Connect with me title/logo from right ---
-const connectTitleRow = document.querySelector('.contact_head_div_row');
-if (connectTitleRow) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      connectTitleRow.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(connectTitleRow);
-}
-
-const connectHeading2 = document.querySelector('.contact_heading2');
-if (connectHeading2) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      connectHeading2.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(connectHeading2);
-}
-
-// --- 5. Projects alternate bottom/top, staggered ---
-const projects = document.querySelectorAll('.project');
-projects.forEach((proj, idx) => {
-  // Alternate bottom/top
-  if (idx % 2 === 1) proj.classList.add('project-from-top');
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => proj.classList.add('animate-in'), idx * 120);
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(proj);
+// --- 2. Glowing dots: each one travels along its line (data-path, or the line drawn just before it) ---
+const orbitDots = [...document.querySelectorAll('.orbit-dot')].map(dot => {
+  const picture = dot.previousElementSibling;
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  line.setAttribute('d', dot.dataset.path || picture.querySelector('path').getAttribute('d'));
+  const isLoop = line.getAttribute('d').endsWith('Z');
+  const length = line.getTotalLength();
+  const width = picture.getAttribute('width');
+  const height = picture.getAttribute('height');
+  const steps = Math.min(120, Math.max(40, Math.round(length / 9)));
+  const frames = [];
+  for (let i = 0; i <= steps; i++) {
+    const point = line.getPointAtLength(length * i / steps);
+    frames.push({
+      transform: `translate(${point.x / width * 100}%, ${point.y / height * 100}%)`,
+      opacity: isLoop ? 1 : Math.min(1, i / 5, (steps - i) / 5) // fades in and out at the ends of an open line
+    });
+  }
+  const duration = dot.dataset.seconds * 1000;
+  const travel = dot.animate(frames, { duration, iterations: Infinity });
+  travel.currentTime = duration * dot.dataset.start; // starts where the design shows it
+  if (stayStill) travel.pause();
+  return { travel, part: dot.closest('section') };
 });
 
-// --- 6. See more button from bottom ---
-const seeMore = document.querySelector('.see-more');
-if (seeMore) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => seeMore.classList.add('animate-in'), 100);
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(seeMore);
-}
+// --- 3. Every part of the page rests while it is off screen (or only a strip of it is left behind the header) ---
+const header = document.getElementById('header');
+const restWatcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  target.classList.toggle('is-paused', !isIntersecting);
+  if (stayStill) return;
+  orbitDots.filter(dot => dot.part === target).forEach(({ travel }) => isIntersecting ? travel.play() : travel.pause());
+}), { rootMargin: `-${header.offsetHeight}px 0px -40px` });
+document.querySelectorAll('.hero, .section').forEach(part => restWatcher.observe(part));
 
-// --- 7. Programming heading in/out ---
-const progHead = document.querySelector('.chakra-petch-light-italic.programming-heading');
-if (progHead) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      progHead.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(progHead);
-}
-const progHeadEnd = document.querySelector('.chakra-petch-light-italic.programming-heading-end');
-if (progHeadEnd) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      progHeadEnd.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(progHeadEnd);
-}
-
-// Gmail & WhatsApp buttons from bottom, staggered
-const contactBtns = document.querySelectorAll('.contact-info-button');
-if (contactBtns.length) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      contactBtns.forEach((btn, idx) => {
-        setTimeout(() => btn.classList.add('animate-in'), idx * 160);
-      });
-      obs.disconnect();
-    }
-  }, {threshold: 0.1}).observe(contactBtns[0]);
-}
-
-// Get in Touch button from left
-const getInTouch = document.querySelector('.submitbtn');
-if (getInTouch) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      getInTouch.classList.add('animate-in');
-      obs.disconnect();
-    }
-  }, {threshold: 0.2}).observe(getInTouch);
-}
-
-// Honeycomb fade in one by one
-const honeyCells = document.querySelectorAll('.honeycomb-cell');
-if (honeyCells.length) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      honeyCells.forEach((cell, idx) => {
-        setTimeout(() => cell.classList.add('animate-in'), idx * 110);
-      });
-      obs.disconnect();
-    }
-  }, {threshold: 0.15}).observe(honeyCells[0]);
-}
-
-// --- 8. Socials at bottom, one by one from left ---
-const socials = document.querySelectorAll('.last-social-icons .social-icons a');
-if (socials.length) {
-  new IntersectionObserver(([entry], obs) => {
-    if (entry.isIntersecting) {
-      socials.forEach((icon, idx) => {
-        setTimeout(() => icon.classList.add('animate-in'), idx * 120);
-      });
-      obs.disconnect();
-    }
-  }, {threshold: 0.1}).observe(socials[0]);
-}
-
-// Optional: Add a temporary class for "pressed" effect
-const getInTouchBtn = document.querySelector('.submitbtn');
-if(getInTouchBtn) {
-  getInTouchBtn.addEventListener('click', function() {
-    getInTouchBtn.classList.add('pressed');
-    setTimeout(() => getInTouchBtn.classList.remove('pressed'), 180);
+// --- 4. Things fade up when they are scrolled to; those that appear together follow one after the other ---
+const revealWatcher = new IntersectionObserver(entries => {
+  entries.filter(entry => entry.isIntersecting).forEach(({ target }, i) => {
+    target.style.setProperty('--wait', `${Math.min(i * .08, .8)}s`);
+    target.classList.remove('is-waiting');
+    revealWatcher.unobserve(target);
   });
-}
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(item => {
+  item.classList.add('is-waiting');
+  revealWatcher.observe(item);
+});
 
-
+// --- 5. The header is see-through while a part starts right behind it; otherwise it has a background ---
+const parts = [...document.querySelectorAll('.hero, .section')];
+let room = []; // how far each part can move up before its words reach the header
+const updateHeader = () => header.classList.toggle('is-scrolled', !parts.some((part, i) => {
+  const top = part.getBoundingClientRect().top;
+  return top > -room[i] && top < 50; // nothing but the waves is behind the header then
+}));
+const measureRoom = () => {
+  room = parts.map(part => Math.max(25, parseFloat(getComputedStyle(part).paddingTop) - header.offsetHeight - 14));
+  updateHeader();
+};
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', measureRoom);
+measureRoom();
 });

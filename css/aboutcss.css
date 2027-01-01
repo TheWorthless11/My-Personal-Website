@@ -1,483 +1,451 @@
-
-
-.container {
-    padding-top: 150px;
-  }
+/* Sizes: calc(52 * var(--s)) means "52px in the design", see the top of maincss.css */
 
 .about-row {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: calc(404 * var(--s)) minmax(0, 1fr);
+    column-gap: calc(112 * var(--s));
+    width: min(1500 * var(--s), 88vw);
+    margin: 0 auto;
+    padding-top: calc(var(--header-h) + 46 * var(--s));
 }
 
-
+/* ---- Photo ---- */
 .about-col-1 {
-  flex-basis: 25%;
-  margin-left: 5vw;
-  position: relative;
-  width: clamp(150px, 25vw, 300px);
-  min-width: 150px;
+    padding-top: calc(34 * var(--s));
 }
-
 
 #about-profile {
-  width: 100%;
-  aspect-ratio: 1 / 1;/* Keeps it square */
-  object-fit: cover;/* Crop inside circle */
-  border-radius: 50%;/* Circle shape */
-  box-shadow: 0 0 1.30vw #721464, 0 0 2.60vw #721464, 0 0 5.21vw #721464;
-  transition: 0.3s ease;
+    aspect-ratio: 1;
+    padding: max(4px, 7 * var(--s));
+    box-shadow: 0 0 calc(24 * var(--s)) rgb(226 40 166 / .6), 0 0 calc(90 * var(--s)) rgb(190 36 170 / .34), inset 0 0 calc(12 * var(--s)) rgb(226 40 166 / .5);
 }
 
-
-
-.about-col-2 {
-flex-basis: 60%;
-display: flex;
-flex-direction: column;
-justify-content: center;
-padding: 3vw 2vw 3vw 0;
-
+#about-profile img {
+    object-position: 50% 50%;
 }
 
+/* the dot starts at the top, on the ring itself */
+#about-profile .photo-dot::after {
+    left: calc(50% - 8 * var(--s));
+    top: calc(-9 * var(--s));
+}
+
+/* ---- Title and text ---- */
 .sub-title {
-font-size: 4.5vw;
-font-weight: 600;
-color: white;
-margin-bottom: 3vw;
+    width: fit-content;
+    font-size: calc(92 * var(--s));
+}
+
+.sub-title .title-ring {
+    width: 5.5em;
 }
 
 .about-me-para {
-font-size: 1.6vw;
-line-height: 1.6;
+    margin-top: calc(34 * var(--s));
+    color: #f1e8f4;
+    font-size: calc(27 * var(--s));
+    line-height: 1.58;
+    text-wrap: pretty;
 }
-      
 
+.about-me-para .color-purple {
+    color: #ff6ad8;
+}
+
+/* ---- Buttons of the three tabs ---- */
 .tab-titles {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin: 5vw 0;
-  }
-
-
-.tab-contents{
-  display: flex;
-
-}
-
-
-
-.tab-contents ul li {
-  list-style: none;
-  margin: 1vw 0;
-  font-size: 1.6vw;
-  }
-  
-  .tab-contents ul li span {
-    font-size: 2vw;
-    }
-    
-    .tab-contents {
-      display: none;
-      }
-      
-      .tab-contents.active-content {
-        display: block;
-        }
-
-
-/*---------------------------------------------------------------- sparkling button --------------------------------------------------*/
-/* :root {
-    --color: #c827b0;
- } */
-
-
- .spark-button{
-    position: relative;
-    padding: 2vw 3vw;
-    background-color: #c827b0;
-    height: 5vw;
-    width: 13vw;
-    font-weight: 500;
-    color: #181818;
-    border: .25vw solid #c827b0;
-    border-radius:3vw ;
-    box-shadow: 0 0 0 #fec1958c;
-    transition: all .3s ease-in-out;
-    cursor: pointer;
-    margin-right: 6vw;
-    font-size: 2vw;
-    letter-spacing: .1vw;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-   
+    flex-wrap: wrap;
+    gap: calc(28 * var(--s));
+    margin-top: calc(40 * var(--s));
 }
 
-.spark-button:hover{
-     
-    transform: translateY(-0.5vw);
-    box-shadow: 0 0 1.30vw #721464, 0 0 2.60vw #721464,0 0 5.21vw #721464;
+.spark-button {
+    position: relative;
+    isolation: isolate;
+    height: calc(62 * var(--s));
+    padding: 0 calc(42 * var(--s));
+    border: max(1.5px, 2.2 * var(--s)) solid #e63bab;
+    border-radius: 99px;
+    background: var(--night);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: calc(21.5 * var(--s));
+    cursor: pointer;
+    box-shadow: 0 calc(4 * var(--s)) calc(22 * var(--s)) rgb(226 40 166 / .34);
 }
 
-.spark-button.no-hover{
-        transform: translateY(0);
-    }
+/* the lit look, on the one that is open or being pointed at */
+.spark-button::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * max(1.5px, 2.2 * var(--s)));
+    z-index: -1;
+    border: max(1.5px, 2.2 * var(--s)) solid #ff6fd0;
+    border-radius: inherit;
+    background: #5f1353;
+    box-shadow: 0 0 calc(30 * var(--s)) rgb(236 47 174 / .62);
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+.spark-button:hover::before,
+.spark-button.active::before {
+    opacity: 1;
+}
+
+/* little stars that fly out when a button is pressed (star.php); script.js adds active1 for a moment */
+.spark-button > [class^="star-"] {
+    position: absolute;
+    left: 45%;
+    top: 40%;
+    z-index: -2;
+    width: calc(var(--star) * var(--s));
+    opacity: 0;
+    transition: left 1s var(--soft), top 1s var(--soft), opacity .8s ease;
+    pointer-events: none;
+}
+
+.spark-button svg {
+    display: block;
+}
 
 .fil0 {
-      fill: #FFFDEF
-    }
+    fill: #ffe9fb;
+}
 
+.spark-button > .star-1 { --star: 24; }
+.spark-button > .star-2 { --star: 15; }
+.spark-button > .star-3 { --star: 7; }
+.spark-button > .star-4 { --star: 10; }
+.spark-button > .star-5 { --star: 16; }
+.spark-button > .star-6 { --star: 7; }
 
-.star-1 {
-      position: absolute;
-      top: 20%;
-      left: 20%;
-      width: 1.30vw;
-      height: auto;
-      filter: drop-shadow(0 0 0 #fffdef);
-      z-index: -5;
-      opacity: 0;
-      transition: all 1s cubic-bezier(0.05, 0.83, 0.43, 0.96);
-      
-    }
+.spark-button.active1 > [class^="star-"] { z-index: 2; opacity: 1; }
+.spark-button.active1 > .star-1 { left: -14%; top: -52%; }
+.spark-button.active1 > .star-2 { left: 14%; top: -38%; }
+.spark-button.active1 > .star-3 { left: 24%; top: 112%; }
+.spark-button.active1 > .star-4 { left: 82%; top: 118%; }
+.spark-button.active1 > .star-5 { left: 106%; top: -18%; }
+.spark-button.active1 > .star-6 { left: 62%; top: -30%; }
 
+/* ---- What a tab shows: boxes like the project cards of the homepage ---- */
+.tab-contents {
+    margin-top: calc(32 * var(--s));
+}
 
-    .star-2 {
-      position: absolute;
-      top: 45%;
-      left: 45%;
-      width: .78vw;
-      height: auto;
-      filter: drop-shadow(0 0 0 #fffdef);
-      z-index: -5;
-      opacity: 0;
-      transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
-    }
+.tab-contents ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(22 * var(--s));
+    list-style: none;
+}
 
-    .star-3 {
-      position: absolute;
-      top: 40%;
-      left: 40%;
-      width: .26vw;
-      height: auto;
-      filter: drop-shadow(0 0 0 #fffdef);
-      z-index: -5;
-      opacity: 0;
-      transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
-    }
+.tab-contents li {
+    position: relative;
+    padding: calc(24 * var(--s)) calc(26 * var(--s)) calc(26 * var(--s));
+    border: max(1px, 2 * var(--s)) solid #6c2773;
+    border-top-color: #8f2f8c;
+    border-radius: calc(26 * var(--s));
+    background: #180720;
+    box-shadow: inset 0 0 calc(30 * var(--s)) rgb(126 34 128 / .2);
+    font-size: calc(24 * var(--s));
+}
 
-    .star-4 {
-      position: absolute;
-      top: 20%;
-      left: 40%;
-      width: 0.42vw;
-      height: auto;
-      filter: drop-shadow(0 0 0 #fffdef);
-      z-index: -5;
-      opacity: 0;
-      transition: all .8s cubic-bezier(0, 0.4, 0, 1.01);
-    }
+.tab-contents li svg {
+    width: calc(34 * var(--s));
+    fill: none;
+    stroke: #ff9cf0;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
-    .star-5 {
-      position: absolute;
-      top: 25%;
-      left: 45%;
-      width: 0.78vw;
-      height: auto;
-      filter: drop-shadow(0 0 0 #fffdef);
-      z-index: -5;
-      opacity: 0;
-      transition: all .6s cubic-bezier(0, 0.4, 0, 1.01);
-    }
+.tab-contents h2 {
+    margin-top: calc(8 * var(--s));
+    font-size: calc(27 * var(--s));
+    font-weight: 400;
+}
 
-    .star-6 {
-      position: absolute;
-      top: 5%;
-      left: 50%;
-      width: 0.26vw;
-      height: auto;
-      filter: drop-shadow(0 0 0 #fffdef);
-      z-index: -5;
-      opacity: 0;
-      transition: all .8s ease;
-    }
+.tab-contents p {
+    color: #d9cfdd;
+}
 
-    
-
-    .spark-button.active{
-      background: transparent;
-      color: #c827b0;
-      box-shadow: 0 0 1.30px #fec1958c;
-    }
-
-
-   .spark-button.active1 .star-1 {
-      position: absolute;
-      top: -80%;
-      left: -30%;
-      width: 1.30vw;
-      height: auto;
-      filter: drop-shadow(0 0 .52vw #fffdef);
-      z-index: 2;
-      opacity: 1;
-    }
-
-    .spark-button.active1 .star-2 {
-      position: absolute;
-      top: -25%;
-      left: 10%;
-      width: 0.78vw;
-      height: auto;
-      filter: drop-shadow(0 0 .52vw #fffdef);
-      z-index: 2;
-      opacity: 1;
-    }
-
-.spark-button.active1 .star-3 {
-      position: absolute;
-      top: 55%;
-      left: 25%;
-      width: 0.26vw;
-      height: auto;
-      filter: drop-shadow(0 0 .52vw #fffdef);
-      z-index: 2;
-      opacity: 1;
-    }
-
-
-.spark-button.active1 .star-4 {
-      position: absolute;
-      top: 30%;
-      left: 80%;
-      width: 0.42vw;
-      height: auto;
-      filter: drop-shadow(0 0 .52vw #fffdef);
-      z-index: 2;
-      opacity: 1;
-    }
-
-.spark-button.active1 .star-5 {
-      position: absolute;
-      top: 25%;
-      left: 115%;
-      width: 0.78vw;
-      height: auto;
-      filter: drop-shadow(0 0 .52vw #fffdef);
-      z-index: 2;
-      opacity: 1;
-    }
-.spark-button.active1 .star-6 {
-      position: absolute;
-      top: 5%;
-      left: 60%;
-      width: 0.26vw;
-      height: auto;
-      filter: drop-shadow(0 0 .52vw #fffdef);
-      z-index: 2;
-      opacity: 1;
-    }
-
-
-    /*----------------------------------------- for small screen------------------ */
-
-    /* @media (max-width: 1000px) {
-  .container {
-    margin-top: 80px;
-  }
- */
-
-
-   @media (max-width: 750px) {
-
-.about-col-1 {
-    flex-basis: 100%;
-    justify-content: center;
-    align-items: center;
+.chips {
     display: flex;
-    margin-bottom: 30px;
-  }
-
-  #about-profile {
-  width: 50%;
-}
-
-  .about-col-2 {
-    flex-basis: 100%;
-    padding: 40px 40px;
-    text-align: center;
-  }
-
-  .sub-title {
-    font-size: 3rem;
-    margin-bottom: 20px;
-  }
-
-  .about-me-para {
-    font-size: 1.1rem;
-  }
-
-  .tab-titles {
-    justify-content: center;
     flex-wrap: wrap;
-    margin: 40px 0;
-  }
-
-
-
-  .tab-contents ul li {
-    font-size: 1rem;
-    
-  }
-
-  .tab-contents ul li span {
-    font-size: 1.1rem;
-  }
-
-  .spark-button {
-    padding: 12px 20px;
-    font-size: 1.1rem;
-    height: 50px;
-    width: 120px;
-    border: 2px solid #c827b0;
-    border-radius: 30px;
-    margin-bottom: 15px;
-  }
-
-  .star-1{
-    width: 15px;
-  }
-  .star-2,
-  .star-5{
-    width: 10px;
-  }
-  .star-4{
-    width: 7px;
-  }
-  .star-3,
-  .star-6 {
-    width: 5px; /* fallback for smaller view */
-  }
-
+    gap: calc(9 * var(--s));
+    margin-top: calc(14 * var(--s));
 }
 
-@media (max-width: 550px) {
-
-    .spark-button {
-    font-size: 17px;
-    padding: 10px 16px;
-    height: 40px;
-    width: 100px;
-  }
-
-    .tab-contents ul li {
-    font-size: 15px;
-  }
-
-  .tab-contents ul li span {
-    font-size: 17px;
-  }
-
+.chips span {
+    padding: .36em .8em .32em;
+    border: max(1px, 1.6 * var(--s)) solid #6b2a73;
+    border-radius: 99px;
+    background: #13061a;
+    color: #fff;
+    font-size: calc(20 * var(--s));
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
+#skills ul {
+    grid-template-columns: minmax(0, 1.46fr) repeat(2, minmax(0, 1fr)); /* room for all languages in one line */
+}
 
-@media (max-width: 500px) {
+/* Education: a line with a dot for every year */
+.timeline {
+    position: relative;
+    padding-top: calc(30 * var(--s));
+}
 
-  .sub-title {
-    font-size: 2rem;
-  }
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(7 * var(--s));
+    height: max(1.5px, 2 * var(--s));
+    background: #a13a97;
+}
 
-  .about-me-para {
-    font-size: 1rem;
-  }
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: calc(28 * var(--s));
+    top: calc(-31 * var(--s));
+    width: calc(14 * var(--s));
+    height: calc(14 * var(--s));
+    border-radius: 50%;
+    background: #ffd9f6;
+    box-shadow: 0 0 calc(10 * var(--s)) calc(3 * var(--s)) rgb(244 60 196 / .75);
+}
 
-  .tab-titles{
-    margin-bottom: 10px;
-  }
+.timeline h2 {
+    margin: 0 0 calc(4 * var(--s));
+    color: #ff7cdf;
+    font-size: calc(34 * var(--s));
+}
 
-  .tab-contents ul li {
-    font-size: .8rem;
-  }
+/* ---- The two hills of this page, and the floating things ---- */
+.page-bg .hill-left {
+    width: calc(800 * var(--s));
+}
 
-  .tab-contents ul li span {
-    font-size: .9rem;
-  }
+.page-bg .hill-right {
+    width: calc(560 * var(--s));
+}
 
-  .spark-button {
-    font-size: .9rem;
-    padding: 10px 16px;
-    height: 40px;
-    width: 90px;
-  }
+.float-code {
+    --width: 150;
+    --slow: 7s;
+    right: calc(74 * var(--s));
+    top: calc(150 * var(--s));
+}
+
+.float-planet {
+    --width: 190;
+    --slow: 13s;
+    --dx: -12;
+    left: calc(-74 * var(--s));
+    top: calc(560 * var(--s));
+    scale: -1 1; /* its light side faces the page */
 }
 
 
+/* ---------------------------------------- Entrance: js/about-trans.js and script.js add the classes ---------------------------------- */
+#about-profile,
+.sub-title {
+    opacity: 0;
+    transition: opacity 1.1s ease, transform 1.2s var(--soft);
+}
 
-/* --- About section: transitions and reveal --- */
 #about-profile {
-  opacity: 0;
-  transform: translateX(-60px);
-  transition: opacity 0.7s cubic-bezier(.65,.05,.36,1), transform 0.7s cubic-bezier(.65,.05,.36,1);
-}
-#about-profile.animate-in {
-  opacity: 1;
-  transform: translateX(0);
+    transform: translateX(-60px);
 }
 
 .sub-title {
-  opacity: 0;
-  transform: translateX(60px);
-  transition: opacity 0.7s cubic-bezier(.65,.05,.36,1), transform 0.7s cubic-bezier(.65,.05,.36,1);
-}
-.sub-title.animate-in {
-  opacity: 1;
-  transform: translateX(0);
+    transform: translateX(60px);
 }
 
-/* Paragraph word-by-word animation */
+#about-profile.animate-in,
+.sub-title.animate-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* the words of the text appear one after the other */
 .about-me-para .about-word {
-  opacity: 0;
-  display: inline-block;
-  transition: opacity 0.3s cubic-bezier(.65,.05,.36,1);
-  will-change: opacity;
+    display: inline-block;
+    opacity: 0;
 }
 
 .tab-links {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.5s, transform 0.5s;
-  will-change: opacity, transform;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform 1s var(--soft), translate .5s var(--soft);
 }
+
 .tab-links.tab-appear {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: none;
 }
 
-/* Hide all tab-contents by default */
+.spark-button:not(.active):hover {
+    translate: 0 -4px;
+}
+
 .tab-contents {
-  display: none;
-  opacity: 0;
+    display: none;
 }
 
-/* Show active tab */
 .tab-contents.active-content {
-  display: block;
-  opacity: 1;
-  transition: opacity 0.4s cubic-bezier(.65,.05,.36,1);
+    display: block;
 }
 
-/* Animate each li in the tab content */
-.tab-contents ul li {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.5s cubic-bezier(.65,.05,.36,1), transform 0.5s cubic-bezier(.65,.05,.36,1);
+.tab-contents li {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .9s var(--soft);
 }
 
-/* When visible, animate in */
-.tab-contents.active-content ul li.animated {
-  opacity: 1;
-  transform: translateY(0);
+.tab-contents li.animated {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ---------------------------------------- small screens: photo on top, everything centred ------------------------------------------- */
+@media (max-width: 1100px) {
+    #skills ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tab-contents li {
+        padding: calc(22 * var(--s)) calc(20 * var(--s));
+    }
+}
+
+@media (max-width: 960px) {
+    /* calmer behind the text */
+    .page-bg .hill-left,
+    .page-bg .hill-right {
+        opacity: .5;
+    }
+
+    .about-row {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        padding-top: calc(var(--header-h) + 36px);
+        text-align: center;
+    }
+
+    .about-col-1 {
+        padding: 0;
+    }
+
+    #about-profile {
+        width: clamp(190px, 50vw, 330px);
+    }
+
+    .about-col-2 {
+        display: grid;
+        justify-items: center;
+        margin-top: 42px;
+    }
+
+    .sub-title {
+        font-size: clamp(50px, 14vw, 76px);
+    }
+
+    .about-me-para {
+        max-width: 620px;
+        margin-top: 28px;
+        font-size: clamp(18px, 4.9vw, 22px);
+    }
+
+    .tab-titles {
+        justify-content: center;
+        gap: 16px;
+        margin-top: 36px;
+    }
+
+    .spark-button {
+        height: 50px;
+        padding: 0 26px;
+        font-size: 17px;
+    }
+
+    .tab-contents {
+        width: 100%;
+        margin-top: 32px;
+    }
+
+    .tab-contents ul {
+        gap: 16px;
+    }
+
+    .chips {
+        justify-content: center;
+    }
+
+    /* this star would sit on the photo */
+    .page-bg .star:nth-of-type(1) {
+        translate: -24vw 6vh;
+    }
+}
+
+@media (max-width: 680px) {
+    .tab-contents ul,
+    #skills ul {
+        --s: .84px;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    /* the line stands upright here */
+    .timeline {
+        padding: 0 0 0 34px;
+        text-align: left;
+    }
+
+    .timeline::before {
+        left: 6px;
+        right: auto;
+        top: 30px;
+        bottom: 30px;
+        width: 2px;
+        height: auto;
+    }
+
+    .timeline li::before {
+        left: -35px;
+        top: calc(50% - 7px);
+    }
+
+    .float-code {
+        --width: 104;
+        right: 10px;
+        top: calc(var(--header-h) + 14px);
+    }
+
+    .float-planet {
+        --width: 150;
+        left: -62px;
+        top: 250px;
+    }
+}
+
+/* phones: the three buttons fit next to each other */
+@media (max-width: 480px) {
+    .tab-titles {
+        gap: clamp(6px, 2.6vw, 12px);
+    }
+
+    .spark-button {
+        height: 46px;
+        padding: 0 clamp(11px, 4.2vw, 20px);
+        font-size: clamp(13.5px, 4vw, 16px);
+    }
 }

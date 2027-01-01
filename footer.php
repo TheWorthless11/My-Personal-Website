@@ -8,7 +8,7 @@
 </div> <!-- end of container -->
 
 <div class="copyright">
-        <p class="outline-text"> &copy; codebyMahhia. All rights reserved. </p>
+        <p>&copy; codebyMahhia. All rights reserved.</p>
     </div>
 
 </div> <!-- end of main wrapper-->

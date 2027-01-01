@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Balthazar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/cookie-banner.css">
@@ -57,11 +58,12 @@
     </div>
     <div class="nav-menu-wrapper">
         <ul>
-        <li style="--i: 1"><a href="home.php" class="trans">Home</a></li>
-        <li style="--i: 2"><a href="about.php" class="trans">About</a></li>
-        <li style="--i: 3"><a href="project.php" class="trans">Projects</a></li>
-        <li style="--i: 4"><a href="contact.php" class="trans">Contact</a></li>
+        <li style="--i: 1"><a href="home.php" class="trans"<?php if ($pageTitle === "Home") echo ' aria-current="page"'; ?>>Home</a></li>
+        <li style="--i: 2"><a href="about.php" class="trans"<?php if ($pageTitle === "AboutMe") echo ' aria-current="page"'; ?>>About</a></li>
+        <li style="--i: 3"><a href="project.php" class="trans"<?php if ($pageTitle === "Projects") echo ' aria-current="page"'; ?>>Projects</a></li>
+        <li style="--i: 4"><a href="contact.php" class="trans"<?php if ($pageTitle === "ContactMe") echo ' aria-current="page"'; ?>>Contact</a></li>
         </ul>
+        <span class="nav-underline" aria-hidden="true"></span>
     </div>
 
     <div class="social-acs-container-nav">
@@ -83,13 +85,10 @@
 
 <!--------------------------------------------------- about----------------------------- -->
 
-<div class="main-wrapper" <?php if ($pageTitle === "Home") echo 'id="header_intro"'; ?>>
+<div class="main-wrapper">
 
 
 
 
 <div class="container">
 
-<?php if ($pageTitle === "Home"): ?>
-    <img src="sample/bg.png" alt="Glowing Image" class="glow-img" />
-<?php endif; ?>

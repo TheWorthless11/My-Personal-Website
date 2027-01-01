@@ -32,7 +32,7 @@ if (aboutPara && !aboutPara.querySelector('.about-word')) {
   // 2) For each text node, split by spaces and wrap words
   textNodes.forEach(node => {
     const frag = document.createDocumentFragment();
-    node.nodeValue.split(/(\s+)/).forEach(token => {
+    node.nodeValue.split(/(\s+)/).filter(Boolean).forEach(token => {
       if (/^\s+$/.test(token)) {
         frag.appendChild(document.createTextNode(token));                        // keep spaces
       } else {

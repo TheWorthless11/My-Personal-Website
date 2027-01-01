@@ -10,6 +10,27 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Sizes: --u is one pixel of the 1672 x 941 design of the intro, so calc(52 * var(--u)) means "52px in the
+   design". --s is the same for everything else, from the 1753 x 897 design. Both follow the window's width or
+   height, whichever is tighter, so a part always fits in one window. A smaller --s on any element shrinks all
+   that is inside it. */
+:root {
+    --header-h: max(60px, 5.1vw);
+    --font-display: 'Libre Caslon Text', Georgia, serif;
+    --night: #09020e; /* the page colour */
+    --pink: #fa2fc2;
+    --soft: cubic-bezier(.2, .7, .2, 1);
+    --u: max(.62px, min(100vw / 1672, 100svh / 941));
+    --s: max(.62px, min(100vw / 1753, 100svh / 840));
+}
+
+@media (max-width: 960px) {
+    :root {
+        --u: clamp(.4px, 100vw / 700, .85px);
+        --s: clamp(.62px, 100vw / 1060, .87px);
+    }
+}
+
 .balthazar-regular {
   font-family: "Balthazar", serif;
   font-weight: 400;
@@ -18,18 +39,18 @@ html {
 
 
 
-
-
 body {
     height: 100%;
-    background-color: #000000;
+    background-color: var(--night);
     color: #fff;
 }
 
 .main-wrapper {
-  min-height: 100vh;             
+  position: relative;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: clip; /* titles wait outside the screen before sliding in; without this, phones zoom out to fit them */
 }
 
 .container {
@@ -37,12 +58,18 @@ body {
     flex: 1;  
 }
 
+/* for people who move with the Tab key */
+.container :is(a, button):focus-visible {
+    outline: 2px solid #ffd3f4;
+    outline-offset: 5px;
+}
+
 /*-------------------- auto fill solution---------------- */
 
 input[type="text"],
 input[type="email"],
 textarea {
-  background-color: #000 !important;    /* force black */
+  background-color: transparent !important;    /* the night sky shows through */
   color: #fff !important;               /* white text */
   caret-color: #fff;
   border: none;
@@ -53,55 +80,28 @@ textarea {
   margin: 2vw 0 6vw 2vw;
 }
 
-/* Chrome / Edge / Safari autofill */
+/* Chrome / Edge / Safari autofill: the browser wants to paint the field light blue. This makes that colour
+   fade in so slowly that it never shows, and the field stays see-through */
 input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #000 inset !important; /* paint over autofill */
   -webkit-text-fill-color: #fff !important;                /* white text */
-  background-clip: content-box !important;                 /* clip autofill layer */
-  box-shadow: 0 0 0 1000px #000 inset !important;          /* double ensure */
+  transition: background-color 999999s !important;
 }
-
-/* Also on focus / hover */
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
-  -webkit-text-fill-color: #fff !important;
-}
-
 
 
 
 /*-------------------------------------------------- copywrite--------------------------------------------------------------------- */
 .copyright {
-    font-size: 1.5vw;
     width: 100%;
+    margin-top: calc(60 * var(--s));
+    padding-bottom: calc(44 * var(--s));
     text-align: center;
-    background-color: black;
-    font-weight: 300;
-    padding: 2vw 0;
-    margin-top: 3vw;
-    
 }
 
-.outline-text {
-    font-size: 1.5vw;
-    color: transparent;                /* no fill */
-    -webkit-text-stroke: .4px #c827b0;  /* pink border */        
-    font-weight: normal;
-}
-
-
-
-@media (max-width: 750px) {
-    .copyright p{
-        font-size: 6rem;
-    }
-}
-
-@media (max-width: 750px) {
-    .copyright p{
-        font-size: 1rem;
-    }
+.copyright p {
+    color: #fab9ef;
+    font-size: max(14px, 25.5 * var(--s));
+    line-height: calc(27 * var(--s));
+    text-shadow: 0 0 calc(16 * var(--s)) rgb(236 47 174 / .55);
 }
 
 
@@ -112,7 +112,8 @@ input:-webkit-autofill:focus {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 0vw 6vw;
+    height: var(--header-h);
+    padding: 0 5.4vw 0 6.8vw;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -123,6 +124,8 @@ input:-webkit-autofill:focus {
 
 }
 
+/* See-through at the top of a page (and of each part of the homepage), dark in between: js/sidemenu.js and
+   js/home-trans.js add is-scrolled. No blur: it would make the first scroll stutter */
 #header::before {
     content: '';
     position: absolute;
@@ -130,14 +133,34 @@ input:-webkit-autofill:focus {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgb(0, 0, 0, .1);
-    backdrop-filter: blur(50px);
+    background-color: rgb(9 2 14 / .97);
+    opacity: 0;
+    transition: opacity .6s ease;
     z-index: -1;
 }
 
+#header.is-scrolled::before {
+    opacity: 1;
+}
+
+/* thin line under the header */
+#header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgb(240 112 228 / .3);
+}
+
+.logo-link {
+    display: flex;
+}
+
 .logo {
-    width: 4.5vw;
-    height: 4.5vw;
+    width: max(56px, 3.98vw);
+    height: auto;
     cursor: default;
     opacity: 0;
     animation: slideRight 1s ease forwards;
@@ -155,30 +178,53 @@ nav {
     position: relative;
 }
 
+.nav-menu-wrapper {
+    position: relative;
+    margin-bottom: .3vw;
+    font-size: clamp(17px, 1.39vw, 42px);
+}
+
+nav ul {
+    display: flex;
+    gap: 2.7vw;
+}
+
 nav ul li {
-    display: inline-block;
     list-style: none;
-    margin: 2vw 1.5vw;
-    opacity: 0;
-    animation: slideLeft 0.8s ease forwards;
-    animation-delay: calc(var(--i) * 0.2s);
+    animation: navIn 1s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--i) * .13s) backwards;
 }
 
 nav ul li a {
+    display: block;
+    padding: 0 .5em;
     color: #fff;
     text-decoration: none;
-    position: relative;
-    font-weight: 500;
-    font-size: 1.5vw;
-    letter-spacing: 0.1vw;
-    transition: all 0.3s ease;
-    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1em;
+    line-height: 1.23;
+    transition: color .45s ease, text-shadow .45s ease;
 }
 
-nav ul li a:hover {
-    color: #c827b0;
-    text-shadow: 0 0 0.5vw #721464, 0 0 2.5vw #c827b0;
-    transform: translateY(-0.5vw);
+nav ul li a:hover,
+nav ul li a:focus-visible {
+    color: #ffb9e6;
+    text-shadow: 0 0 18px rgb(236 47 174 / .8);
+}
+
+/* js/sidemenu.js slides this under the current page or the link being pointed at */
+.nav-underline {
+    position: absolute;
+    left: 0;
+    top: calc(100% + .48em);
+    width: 100px;
+    height: max(2px, .17vw);
+    border-radius: 2px;
+    background: #f03bb0;
+    box-shadow: 0 0 10px 1px rgb(236 47 174 / .75), 0 2px 18px 2px rgb(236 47 174 / .4);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    transition: transform .6s cubic-bezier(.3, .75, .2, 1), opacity .6s ease;
 }
 
 .bars {
@@ -203,20 +249,6 @@ nav ul li a:hover {
 .social-nav {
     display: none;
 }
-
-
-@media (max-width: 1000px) {
-    .logo {
-        width: 60px;
-        height: 55px;
-    }
-
-    nav ul li a {
-        font-size: 20px;
-    }
-}
-
-
 
 
 @media (max-width: 500px) {
@@ -270,6 +302,7 @@ nav ul li a:hover {
 
 
     nav ul {
+        display: block;
         text-align: center;
         padding: 0;
         margin: 0;
@@ -285,7 +318,17 @@ nav ul li a:hover {
 
 
     nav ul li a {
+        display: inline-block;
         font-size: 2rem;
+    }
+
+    nav ul li a[aria-current] {
+        text-decoration: underline 3px #f03bb0;
+        text-underline-offset: .4em;
+    }
+
+    .nav-underline {
+        display: none;
     }
 
     .bars .cancel_bar {
@@ -379,18 +422,12 @@ nav ul li a:hover {
 
 
 
-
-
-
-
 /* -------------------------------------------------------------------------------------------- */
 
 
 .color-purple {
     color: #c827b0;
 }
-
-
 
 
 
@@ -430,6 +467,13 @@ nav ul li a:hover {
 }
 
 /* ------------Keyframes-------------- */
+@keyframes navIn {
+    from {
+        opacity: 0;
+        translate: 0 -14px;
+    }
+}
+
 @keyframes slideRight {
     0% {
         transform: translateX(-100px);
@@ -516,7 +560,6 @@ nav ul li a:hover {
 
 
 
-
 /* btn */
 
 .btn {
@@ -559,4 +602,326 @@ nav ul li a:hover {
     padding: 18px 16px;
     font-size: 20px;
 
-}}
+}
+}
+
+/* ---------------------------------------------------- night sky: the background of every page --------------------------------------- */
+
+/* ---- Background: soft light, a wave in the top corner and two hills. They reach a little over
+        the top and bottom edge, so one part flows into the next ---- */
+.section-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.section-bg > * {
+    position: absolute;
+}
+
+.section-bg img {
+    height: auto;
+}
+
+.section-bg .section-light {
+    width: 100%;
+    height: 100%;
+    animation: driftLight 34s ease-in-out infinite alternate;
+}
+
+.corner-wave {
+    left: calc(-40 * var(--s));
+    top: calc(-60 * var(--s));
+    width: calc(560 * var(--s));
+    transform-origin: calc(40 * var(--s)) calc(60 * var(--s));
+    animation: swayTop 21s ease-in-out infinite alternate;
+}
+
+.hill-left {
+    left: calc(-40 * var(--s));
+    bottom: calc(-113 * var(--s));
+    width: calc(720 * var(--s));
+    animation: swayLeft 24s ease-in-out infinite alternate;
+}
+
+.hill-right {
+    right: calc(-40 * var(--s));
+    bottom: calc(-113 * var(--s));
+    width: calc(643 * var(--s));
+    animation: swayRight 20s ease-in-out infinite alternate;
+}
+
+@keyframes driftLight {
+    from { transform: scale(1.01); }
+    to { transform: translate3d(-.8%, 1.2%, 0) scale(1.05); }
+}
+
+/* ---- Stars: every star has its own rhythm (--speed, --start), so they never blink together ---- */
+.star {
+    --size: 32;
+    --rhythm: glimmer;
+    --roam: 22s;
+    position: absolute;
+    width: calc(var(--size) * var(--u));
+    height: calc(var(--size) * var(--u));
+    translate: -50% -50%;
+    animation: fadeIn 1.2s ease .4s backwards, wander var(--roam) ease-in-out infinite;
+}
+
+.star::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(../sample/home/star-thin.webp) 0 0 / 100% 100%;
+    animation: var(--rhythm) var(--speed) ease-in-out var(--start) infinite;
+}
+
+.star.is-white::before {
+    background-image: url(../sample/home/star-white.webp);
+}
+
+/* mostly bright, with one slow dip */
+@keyframes glimmer {
+    0%, 52%, 100% { opacity: 1; transform: scale(1); }
+    76% { opacity: .2; transform: scale(.7); }
+}
+
+/* still most of the time, with a small float now and then */
+@keyframes wander {
+    0%, 56%, 100% { transform: none; }
+    78% { transform: translate3d(calc(5 * var(--u)), calc(-12 * var(--u)), 0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+}
+
+/* slow movements of the background */
+@keyframes swayTop {
+    to { transform: translate3d(calc(-10 * var(--u)), calc(9 * var(--u)), 0) rotate(1.6deg); }
+}
+
+@keyframes swayLeft {
+    to { transform: translate3d(calc(20 * var(--u)), calc(-9 * var(--u)), 0); }
+}
+
+@keyframes swayRight {
+    to { transform: translate3d(calc(16 * var(--u)), calc(-12 * var(--u)), 0); }
+}
+
+/* a small float: --dx and --dy say how far */
+@keyframes bob {
+    from { transform: translate3d(calc(var(--dx) * var(--u) / -2), calc(var(--dy) * var(--u) / -2), 0); }
+    to { transform: translate3d(calc(var(--dx) * var(--u) / 2), calc(var(--dy) * var(--u) / 2), 0); }
+}
+
+/* ---- About, Projects and Contact: the same background, but it stays in place while the page scrolls ---- */
+.page-bg {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh; /* on phones it must not jump when the address bar hides */
+    overflow: clip;
+}
+
+/* Fireflies: the outer box drifts sideways and the inner one up and down, each at its own speed, so together
+   they fly in soft curves. The light itself slowly comes and goes. --x and --y say how far they fly */
+.firefly {
+    position: absolute;
+    animation: flyAcross var(--across) ease-in-out var(--start) infinite alternate;
+}
+
+.firefly i {
+    display: block;
+    animation: flyUp var(--up) ease-in-out var(--start) infinite alternate;
+}
+
+.firefly i::before {
+    content: '';
+    display: block;
+    width: calc(var(--size) * var(--s));
+    height: calc(var(--size) * var(--s));
+    border-radius: 50%;
+    background: #ffdcf8;
+    box-shadow: 0 0 calc(11 * var(--s)) calc(4 * var(--s)) rgb(252 92 210 / .8), 0 0 calc(40 * var(--s)) calc(15 * var(--s)) rgb(236 47 174 / .44);
+    animation: glow var(--shine) ease-in-out var(--start) infinite;
+}
+
+@keyframes flyAcross {
+    to { transform: translateX(calc(var(--x) * var(--s))); }
+}
+
+@keyframes flyUp {
+    to { transform: translateY(calc(var(--y) * var(--s))); }
+}
+
+@keyframes glow {
+    0%, 100% { opacity: .1; transform: scale(.65); }
+    42%, 58% { opacity: 1; transform: scale(1); }
+}
+
+/* Things that float in the empty places of a page. They belong to the page, so they scroll with it */
+.floaters {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.floater {
+    --dx: 8;
+    --dy: -22;
+    --turn: 7deg;
+    position: absolute;
+    width: calc(var(--width) * var(--s));
+    height: auto;
+    animation: hang var(--slow) ease-in-out infinite alternate;
+}
+
+@keyframes hang {
+    from { transform: translate3d(calc(var(--dx) * var(--s) / -2), calc(var(--dy) * var(--s) / -2), 0) rotate(calc(var(--turn) / -2)); }
+    to { transform: translate3d(calc(var(--dx) * var(--s) / 2), calc(var(--dy) * var(--s) / 2), 0) rotate(calc(var(--turn) / 2)); }
+}
+
+@media (max-width: 680px) {
+    .section-bg .section-light {
+        width: 1100px;
+        height: min(100%, 1100px);
+    }
+}
+
+
+
+/* ---------------------------------------------------- titles with a ring behind them and a small line below --------------------------- */
+.section-head {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    font-size: calc(82.3 * var(--s));
+}
+
+.section-head h1 {
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 1.02;
+    white-space: nowrap;
+}
+
+.section-head h1 span {
+    color: #eb26b4;
+}
+
+.title-ring {
+    position: absolute;
+    left: 50%;
+    top: .675em;
+    width: 6.56em;
+    translate: -50% -50%;
+    z-index: -1;
+}
+
+.title-ring img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.title-line {
+    display: flex;
+    align-items: center;
+    gap: calc(5 * var(--s));
+    height: calc(20 * var(--s));
+    margin-top: calc(24 * var(--s));
+    transition: scale 1.4s var(--soft) .4s;
+}
+
+.title-line::before,
+.title-line::after {
+    content: '';
+    width: calc(70 * var(--s));
+    height: max(1.5px, 2 * var(--s));
+    background: url(../sample/home/line.webp) 0 0 / 100% 100%;
+}
+
+.title-line::before {
+    scale: -1 1;
+}
+
+.title-line .star {
+    --size: 25;
+    --speed: 5s;
+    --start: -1s;
+    position: relative;
+    translate: none;
+    animation: none;
+}
+
+.title-line .star::before {
+    background-image: url(../sample/home/star-pink.webp);
+}
+
+
+/* ---------------------------------------------------- round photo in a ring of light ------------------------------------------------- */
+.photo-ring {
+    position: relative;
+    padding: max(3px, 4 * var(--s));
+    border: max(2px, 2.6 * var(--s)) solid #cb39ac;
+    border-radius: 50%;
+    box-shadow: 0 0 calc(18 * var(--s)) rgb(226 40 166 / .55), inset 0 0 calc(8 * var(--s)) rgb(226 40 166 / .5);
+}
+
+.photo-ring img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 60%;
+}
+
+/* a dot of light going round the photo */
+.photo-dot {
+    position: absolute;
+    inset: 0;
+    animation: goRound 26s linear infinite;
+}
+
+.photo-dot::after {
+    content: '';
+    position: absolute;
+    left: calc(83.5% - 2 * var(--s));
+    top: calc(74.5% - 8 * var(--s));
+    width: calc(16 * var(--s));
+    height: calc(16 * var(--s));
+    border-radius: 50%;
+    background: #fd86ea;
+    box-shadow: 0 0 calc(12 * var(--s)) calc(1 * var(--s)) rgb(244 70 200 / .7);
+}
+
+@keyframes goRound {
+    to { transform: rotate(1turn); }
+}
+
+
+/* For visitors whose device is set to reduce motion: everything appears in place, without moving */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .transition {
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+    }
+}
