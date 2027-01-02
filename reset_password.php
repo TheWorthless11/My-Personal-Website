@@ -30,6 +30,7 @@ if (!$token) {
 <head>
   <meta charset="utf-8">
   <title>Reset Password</title>
+  <link rel="stylesheet" href="css/fireflies.css">
   <style>
     body {
       background: #14092c;
@@ -119,6 +120,7 @@ if (!$token) {
   </style>
 </head>
 <body>
+  <?php include __DIR__ . '/includes/fireflies.php'; ?>
   <div class="form-container">
     <h2>Reset Password</h2>
     <?php if ($error): ?><div class="error-message"><?= htmlspecialchars($error) ?></div><?php endif; ?>

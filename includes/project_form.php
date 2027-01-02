@@ -50,9 +50,11 @@ function show_project_form(string $heading, string $button, array $project, stri
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/fireflies.css">
     <title><?= $heading ?></title>
 </head>
 <body>
+<?php include __DIR__ . '/fireflies.php'; ?>
     <div class="admin-form-container">
     <h2><?= $heading ?></h2>
     <?php if ($error): ?><p class="admin-error"><?= htmlspecialchars($error) ?></p><?php endif; ?>

@@ -14,6 +14,7 @@
 
 <link rel="stylesheet" href="css/cookie-banner.css">
 <link rel="stylesheet" href="css/maincss.css">
+<link rel="stylesheet" href="css/fireflies.css">
 <link rel="stylesheet" href="css/<?php echo $page_css; ?>">
 </head>
 

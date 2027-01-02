@@ -21,9 +21,11 @@ $messages = $conn->query('SELECT * FROM contact_form ORDER BY id DESC')->fetchAl
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/fireflies.css">
     <title>Messages</title>
 </head>
 <body>
+<?php include __DIR__ . '/../includes/fireflies.php'; ?>
 <main class="inbox">
     <nav class="inbox-nav">
         <a href="../project.php">Projects</a>

@@ -1,0 +1,59 @@
+/* Fireflies: the small glowing balls that fly behind every page. One of them looks like this:
+
+       <i class="firefly" style="left: 5%; top: 60%; --size: 9; --x: 90; --y: -110; ..."><i></i></i>
+
+   left and top say where it starts, --size how big it is, --x and --y how far it flies, and --across, --up
+   and --shine how slowly. --start lets every one begin at another moment. The outer box drifts sideways and
+   the inner one up and down, so together they fly in soft curves, while the light slowly comes and goes. */
+.firefly {
+    position: absolute;
+    animation: flyAcross var(--across) ease-in-out var(--start) infinite alternate;
+}
+
+.firefly i {
+    display: block;
+    animation: flyUp var(--up) ease-in-out var(--start) infinite alternate;
+}
+
+.firefly i::before {
+    content: '';
+    display: block;
+    width: calc(var(--size) * var(--s));
+    height: calc(var(--size) * var(--s));
+    border-radius: 50%;
+    background: #ffdcf8;
+    box-shadow: 0 0 calc(11 * var(--s)) calc(4 * var(--s)) rgb(252 92 210 / .8), 0 0 calc(40 * var(--s)) calc(15 * var(--s)) rgb(236 47 174 / .44);
+    animation: glow var(--shine) ease-in-out var(--start) infinite;
+}
+
+@keyframes flyAcross {
+    to { transform: translateX(calc(var(--x) * var(--s))); }
+}
+
+@keyframes flyUp {
+    to { transform: translateY(calc(var(--y) * var(--s))); }
+}
+
+@keyframes glow {
+    0%, 100% { opacity: .1; transform: scale(.65); }
+    42%, 58% { opacity: 1; transform: scale(1); }
+}
+
+/* The login, password and admin pages have no other background, so includes/fireflies.php puts them in this box */
+.fireflies {
+    --s: max(.62px, min(100vw / 1753, 100svh / 840)); /* the same size as on the other pages, see maincss.css */
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+}
+
+/* For visitors whose device is set to reduce motion they glow without moving */
+@media (prefers-reduced-motion: reduce) {
+    .firefly,
+    .firefly i,
+    .firefly i::before {
+        animation: none !important;
+    }
+}

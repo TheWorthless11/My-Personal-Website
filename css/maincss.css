@@ -725,42 +725,6 @@ nav ul li a:focus-visible {
     overflow: clip;
 }
 
-/* Fireflies: the outer box drifts sideways and the inner one up and down, each at its own speed, so together
-   they fly in soft curves. The light itself slowly comes and goes. --x and --y say how far they fly */
-.firefly {
-    position: absolute;
-    animation: flyAcross var(--across) ease-in-out var(--start) infinite alternate;
-}
-
-.firefly i {
-    display: block;
-    animation: flyUp var(--up) ease-in-out var(--start) infinite alternate;
-}
-
-.firefly i::before {
-    content: '';
-    display: block;
-    width: calc(var(--size) * var(--s));
-    height: calc(var(--size) * var(--s));
-    border-radius: 50%;
-    background: #ffdcf8;
-    box-shadow: 0 0 calc(11 * var(--s)) calc(4 * var(--s)) rgb(252 92 210 / .8), 0 0 calc(40 * var(--s)) calc(15 * var(--s)) rgb(236 47 174 / .44);
-    animation: glow var(--shine) ease-in-out var(--start) infinite;
-}
-
-@keyframes flyAcross {
-    to { transform: translateX(calc(var(--x) * var(--s))); }
-}
-
-@keyframes flyUp {
-    to { transform: translateY(calc(var(--y) * var(--s))); }
-}
-
-@keyframes glow {
-    0%, 100% { opacity: .1; transform: scale(.65); }
-    42%, 58% { opacity: 1; transform: scale(1); }
-}
-
 /* Things that float in the empty places of a page. They belong to the page, so they scroll with it */
 .floaters {
     position: absolute;

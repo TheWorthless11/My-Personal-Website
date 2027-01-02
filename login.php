@@ -61,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8">
   <title>Login</title>
+  <link rel="stylesheet" href="css/fireflies.css">
   <style>
     body {
       background: #14092c;
@@ -231,6 +232,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </style>
 </head>
 <body>
+  <?php include __DIR__ . '/includes/fireflies.php'; ?>
   <div class="form-container">
     <h2>Login</h2>
     <?php if ($error): ?><div class="error-message"><?= htmlspecialchars($error) ?></div><?php endif; ?>

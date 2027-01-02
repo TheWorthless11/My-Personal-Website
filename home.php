@@ -5,7 +5,7 @@ include 'header.php';
 
 <!-- ------------------------------------------- Intro --------------------------------------------
      The soft shapes (waves, glows, orbit lines, stars) are small pictures in sample/home.
-     css/homecss.css puts them in place and makes them drift. -->
+     css/homecss.css puts them in place and makes them drift. The fireflies are in css/fireflies.css. -->
 <section class="hero" data-menu="home.php">
 
     <div class="hero-bg" aria-hidden="true">
@@ -15,6 +15,13 @@ include 'header.php';
         <div class="wave-top"><img src="sample/home/wave-top.webp" alt=""></div>
         <img class="wave-left" src="sample/home/wave-left.webp" alt="">
         <img class="wave-right" src="sample/home/wave-right.webp" alt="">
+
+        <i class="firefly" style="left: 3.5%; top: 50%; --size: 9; --x: 70; --y: -110; --across: 13s; --up: 10s; --shine: 6.4s; --start: -5s"><i></i></i>
+        <i class="firefly" style="left: 49%; top: 20%; --size: 8; --x: -90; --y: 70; --across: 15s; --up: 9s; --shine: 7.1s; --start: -2s"><i></i></i>
+        <i class="firefly" style="left: 33%; top: 73%; --size: 9; --x: 130; --y: -60; --across: 17s; --up: 11s; --shine: 6.7s; --start: -8s"><i></i></i>
+        <i class="firefly" style="left: 94.5%; top: 22%; --size: 7; --x: -40; --y: 100; --across: 10s; --up: 14s; --shine: 5.3s; --start: -11s"><i></i></i>
+        <i class="firefly" style="left: 66%; top: 78%; --size: 8; --x: -110; --y: -50; --across: 14s; --up: 8s; --shine: 5.9s; --start: -4s"><i></i></i>
+        <i class="firefly" style="left: 96%; top: 60%; --size: 10; --x: -50; --y: -90; --across: 11s; --up: 16s; --shine: 6.9s; --start: -7s"><i></i></i>
     </div>
 
     <div class="hero-stage">
@@ -92,6 +99,12 @@ include 'header.php';
         <i class="star" style="left: 30%; top: 18.7%; --speed: 4.3s; --start: -.6s; --roam: 21s"></i>
         <i class="star" style="left: 91.5%; top: 25.8%; --speed: 6.7s; --start: -3.1s; --roam: 26s"></i>
         <i class="star" style="left: 29.9%; top: 88.4%; --speed: 5.2s; --start: -2.2s; --roam: 17s"></i>
+
+        <i class="firefly" style="left: 4%; top: 47%; --size: 9; --x: 30; --y: -120; --across: 12s; --up: 15s; --shine: 6.3s; --start: -6s"><i></i></i>
+        <i class="firefly" style="left: 21%; top: min(19%, 250 * var(--s)); --size: 7; --x: -90; --y: 40; --across: 11s; --up: 9s; --shine: 5.4s; --start: -9s"><i></i></i>
+        <i class="firefly" style="left: 72%; top: min(15%, 145 * var(--s)); --size: 8; --x: 120; --y: 60; --across: 16s; --up: 10s; --shine: 7.2s; --start: -3s"><i></i></i>
+        <i class="firefly" style="left: 96%; top: 62%; --size: 10; --x: -20; --y: 110; --across: 9s; --up: 13s; --shine: 6.6s; --start: -12s"><i></i></i>
+        <i class="firefly" style="left: 66%; top: 91%; --size: 8; --x: 150; --y: -30; --across: 14s; --up: 8s; --shine: 5.8s; --start: -5s"><i></i></i>
     </div>
 
     <div class="section-head reveal">
@@ -163,6 +176,12 @@ include 'header.php';
         <i class="star" style="left: 27.8%; top: 24.6%; --size: 28; --speed: 5.1s; --start: -2.7s; --roam: 23s"></i>
         <i class="star" style="left: 19.5%; top: 55%; --size: 20; --speed: 3.9s; --start: -1.2s; --roam: 16s"></i>
         <i class="star is-white" style="left: 91.6%; top: 39%; --size: 29; --speed: 6.9s; --start: -4s; --roam: 28s"></i>
+
+        <i class="firefly" style="left: 5%; top: 62%; --size: 9; --x: 90; --y: -90; --across: 13s; --up: 10s; --shine: 6.5s; --start: -4s"><i></i></i>
+        <i class="firefly" style="left: 12%; top: 20%; --size: 7; --x: -60; --y: 50; --across: 10s; --up: 14s; --shine: 5.2s; --start: -10s"><i></i></i>
+        <i class="firefly" style="left: 78%; top: 17%; --size: 8; --x: 110; --y: 50; --across: 15s; --up: 9s; --shine: 7s; --start: -2s"><i></i></i>
+        <i class="firefly" style="left: 88%; top: 60%; --size: 10; --x: 70; --y: -90; --across: 11s; --up: 16s; --shine: 6.8s; --start: -7s"><i></i></i>
+        <i class="firefly" style="left: 30%; top: 93%; --size: 8; --x: 120; --y: -40; --across: 17s; --up: 8s; --shine: 5.7s; --start: -13s"><i></i></i>
     </div>
 
     <div class="section-head reveal">
@@ -211,6 +230,12 @@ include 'header.php';
         <i class="star is-white" style="left: 58.8%; top: 23.7%; --size: 27; --speed: 4.6s; --start: -1.7s; --roam: 20s"></i>
         <i class="star is-white" style="left: 86.5%; top: 37.7%; --size: 24; --speed: 6.3s; --start: -3.8s; --roam: 25s"></i>
         <i class="star is-white" style="left: 7.8%; top: 40.1%; --size: 24; --speed: 5.5s; --start: -.4s; --roam: 18s"></i>
+
+        <i class="firefly" style="left: 6%; top: 64%; --size: 10; --x: 60; --y: -100; --across: 12s; --up: 15s; --shine: 6.9s; --start: -5s"><i></i></i>
+        <i class="firefly" style="left: 50%; top: 16%; --size: 7; --x: 70; --y: 50; --across: 14s; --up: 9s; --shine: 5.5s; --start: -11s"><i></i></i>
+        <i class="firefly" style="left: 90%; top: 58%; --size: 9; --x: 50; --y: 110; --across: 10s; --up: 13s; --shine: 6.2s; --start: -3s"><i></i></i>
+        <i class="firefly" style="left: 22%; top: 86%; --size: 8; --x: -80; --y: -70; --across: 16s; --up: 11s; --shine: 7.3s; --start: -8s"><i></i></i>
+        <i class="firefly" style="left: 76%; top: 84%; --size: 8; --x: 110; --y: -50; --across: 13s; --up: 8s; --shine: 5.9s; --start: -6s"><i></i></i>
     </div>
 
     <div class="contact-body">
