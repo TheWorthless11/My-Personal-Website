@@ -288,17 +288,130 @@
     transform: none;
 }
 
-/* a purple cover slides off the picture */
-.project-image .layer {
-    position: absolute;
-    inset: 0;
-    background: #6b145f;
-    transition: transform 1.3s cubic-bezier(.77, 0, .18, 1) .25s;
-    pointer-events: none;
+/* ---- Picture reveal, once for every card: a bright flash (.2s), then six grey pieces of the picture slide in
+        and join (.4s), then the colour comes back (.3s). js/project.js lays .picture-reveal over the picture, still
+        dark, gives it "play" when it is on screen, and takes it away at the end ---- */
+.revealing > img:only-child {
+    visibility: hidden; /* until .picture-reveal lies over it */
 }
 
-.left-img .layer.slide-out { transform: translateX(-101%); }
-.right-img .layer.slide-out { transform: translateX(101%); }
+.project-box .project-image.revealing img {
+    scale: none; /* the zoom waits until the reveal is over */
+}
+
+.picture-reveal,
+.picture-flash,
+.picture-shards {
+    position: absolute;
+    inset: 0;
+    opacity: .999; /* not 1, and .01 instead of 0 below: then the browser gets everything ready while it is still dark,
+                      and nothing stutters later */
+}
+
+.picture-reveal {
+    background: inherit; /* dark, like the empty box */
+    pointer-events: none;
+    animation: colourBack .3s ease-in-out .6s forwards;
+}
+
+.picture-reveal:not(.play),
+.picture-reveal:not(.play) * {
+    animation-play-state: paused;
+}
+
+/* 1. Flash: the picture far too bright, with an orange copy a little to its left and a blue one to its right */
+.picture-flash {
+    opacity: 0; /* gone as soon as the pieces have joined, or its light would stay visible around the edge */
+    animation: flash .6s ease-out;
+}
+
+.picture-flash img {
+    filter: grayscale(.55) contrast(.82) brightness(2.7);
+}
+
+.picture-flash::before,
+.picture-flash::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #ff8a1e var(--picture) calc(50% - 5 * var(--s)) 50% / cover;
+    background-blend-mode: luminosity; /* keeps the light and dark of the picture, in this colour */
+    mix-blend-mode: screen;
+}
+
+.picture-flash::after {
+    background-color: #1e8aff;
+    background-position-x: calc(50% + 5 * var(--s));
+}
+
+/* 2. Shards: six copies of the whole picture, each cut to one piece. --from says where a piece waits outside,
+      --wait when it starts. The pieces reach a little under each other, so no gap is left between them */
+.picture-shards {
+    filter: grayscale(1);
+}
+
+.picture-shards img {
+    transform: translate(var(--from));
+    animation: joinIn .24s cubic-bezier(.2, .7, .3, 1) var(--wait) forwards;
+}
+
+/* triangle, from the left edge */
+.picture-shards img:nth-child(1) {
+    --from: -62%, 0%;
+    --wait: .2s;
+    clip-path: polygon(0 0, 60% 0, 0 62%);
+}
+
+/* triangle, from the bottom corner */
+.picture-shards img:nth-child(2) {
+    --from: 48%, 62%;
+    --wait: .23s;
+    clip-path: polygon(100% 40%, 100% 100%, 38% 100%);
+}
+
+/* triangle, from the left edge */
+.picture-shards img:nth-child(3) {
+    --from: -44%, 18%;
+    --wait: .3s;
+    clip-path: polygon(0 58%, 42% 100%, 0 100%);
+}
+
+/* triangle, from the right edge */
+.picture-shards img:nth-child(4) {
+    --from: 46%, 0%;
+    --wait: .33s;
+    clip-path: polygon(56% 0, 100% 0, 100% 44%);
+}
+
+/* diamond, from the top */
+.picture-shards img:nth-child(5) {
+    --from: 14%, -76%;
+    --wait: .26s;
+    clip-path: polygon(24% 35.2%, 58% 0, 100% 42%, 68% 73%);
+}
+
+/* diamond, from the left edge: it closes the picture */
+.picture-shards img:nth-child(6) {
+    --from: -73%, 26%;
+    --wait: .36s;
+    clip-path: polygon(0 60%, 26% 33.1%, 70% 71%, 40% 100%);
+}
+
+@keyframes flash {
+    from { opacity: .01; filter: brightness(2.2); }
+    7%, to { opacity: .999; }
+    33%, to { filter: brightness(1); } /* .2s: the flash is over, the pieces start */
+}
+
+@keyframes joinIn {
+    to { transform: none; }
+}
+
+/* 3. Blend: everything above fades away, and the real picture is underneath */
+@keyframes colourBack {
+    to { opacity: 0; }
+}
 
 #see-more-btn {
     opacity: 0;

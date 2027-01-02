@@ -68,9 +68,8 @@ while($row = $result->fetch()):
 
     <div class="project-box alt-layout <?php echo $isRight ? 'right-img' : 'left-img'; ?> <?php echo $hiddenClass; ?>">
         <?php if (!$isRight): ?>
-        <div class="project-image slide-from-left">
+        <div class="project-image">
             <img src="<?php echo htmlspecialchars($row['image_path']); ?>" alt="Project Image">
-            <div class="layer"></div>
         </div>
         <div class="project-description slide-from-right">
             <h2><?php echo htmlspecialchars($row['title']); ?></h2>
@@ -117,9 +116,8 @@ while($row = $result->fetch()):
                 </div>
             <?php endif; ?>
         </div>
-        <div class="project-image slide-from-right">
+        <div class="project-image">
             <img src="<?php echo htmlspecialchars($row['image_path']); ?>" alt="Project Image">
-            <div class="layer"></div>
         </div>
         <?php endif; ?>
     </div>
